@@ -10,6 +10,22 @@
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
     <script src="../../script/menu.js" defer></script>
     <script src="../../script/tema.js" defer></script>
+    
+    <!-- Script calendário -->
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.4/skeleton.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.4/themes/classic/theme.css">
+
+    <!-- Biblioteca -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.4/all/global.js" defer></script>
+
+    <!-- Tema -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.4/themes/classic/global.js" defer></script>
+
+    <!-- Seu calendário -->
+    <script src="../../script/calendario.js" defer></script>
+    <link rel="stylesheet" href="../../styles/calendario.css">
+
 </head>
 
 <body>
@@ -93,60 +109,98 @@
             <hr>
 
             <div class="campo-principal">
-
                 <div class="bloco-calendario">
-                    
-                    <div class="cabecalho">
-                        <button id="mes-anterior">◀</button>
-                        <b id="mes-ano-atual">Outubro de 2026</b>
-                        <button id="mes-posterior">▶</button>
-                    </div>
-                    
-                    <hr>
-                    
-                    <div class="dias-semanas">
-                        <b class="dias-semana">D</b>
-                        <b class="dias-semana">S</b>
-                        <b class="dias-semana">T</b>
-                        <b class="dias-semana">Q</b>
-                        <b class="dias-semana">Q</b>
-                        <b class="dias-semana">S</b>
-                        <b class="dias-semana">S</b>
+                    <div class="navegacao">
+                        <button id="mesAnterior" aria-label="Mês anterior">&#9664;</button>
+                        <h3 id="mesAno"></h3>
+                        <button id="proximoMes" aria-label="Próximo mês">&#9654;</button>
                     </div>
 
-                    <div class="dias-mes">
-                        <button class="">1</button>
-                        <button class="">2</button>
-                        <button class="">3</button>
-                        <button class="">4</button>
-                        <button class="">5</button>
-                        <button class="">6</button>
-                        <button class="">7</button>
-                        <button class="">8</button>
-                        <button class="">9</button>
-                        <button class="">10</button>
-                        <button class="">11</button>
-                        <button class="">12</button>
-                        <button class="">13</button>
-                        <button class="">14</button>
-                        <button class="hoje">15</button>
-                        <button class="evento">16</button>
-                        <button class="">17</button>
-                        <button class="">18</button>
-                        <button class="">19</button>
-                        <button class="">20</button>
-                        <button class="">21</button>
-                        <button class="">22</button>
-                        <button class="">23</button>
-                        <button class="">24</button>
-                        <button class="">25</button>
-                        <button class="">26</button>
-                        <button class="">27</button>
-                        <button class="">28</button>
-                        <button class="">29</button>
-                        <button class="">30</button>
-                        <button class="">31</button>
+                    <hr>
+
+                    <div class="dias-semana">
+                        <span>D</span>
+                        <span>S</span>
+                        <span>T</span>
+                        <span>Q</span>
+                        <span>Q</span>
+                        <span>S</span>
+                        <span>S</span>
                     </div>
+
+                    <div id="diasCalendario" class="dias-calendario"></div>
+
+                    <!-- <section class="criar-lembrete">
+
+                        <h3>Adicionar lembrete</h3>
+
+                        <p id="dataSelecionada">
+                            Selecione uma data no calendário.
+                        </p>
+
+                        <input
+                            type="text"
+                            id="textoLembrete"
+                            placeholder="Digite seu lembrete..."
+                        >
+
+                        <button id="adicionarLembrete">
+                            Adicionar
+                        </button>
+
+                    </section> -->
+
+                        <!-- <div class="cabecalho">
+                            <button id="mes-anterior">◀</button>
+                            <b id="mes-ano-atual">Outubro de 2026</b>
+                            <button id="mes-posterior">▶</button>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="dias-semanas">
+                            <b class="dias-semana">D</b>
+                            <b class="dias-semana">S</b>
+                            <b class="dias-semana">T</b>
+                            <b class="dias-semana">Q</b>
+                            <b class="dias-semana">Q</b>
+                            <b class="dias-semana">S</b>
+                            <b class="dias-semana">S</b>
+                        </div>
+
+                        <div class="dias-mes">
+                            <button class="">1</button>
+                            <button class="">2</button>
+                            <button class="">3</button>
+                            <button class="">4</button>
+                            <button class="">5</button>
+                            <button class="">6</button>
+                            <button class="">7</button>
+                            <button class="">8</button>
+                            <button class="">9</button>
+                            <button class="">10</button>
+                            <button class="">11</button>
+                            <button class="">12</button>
+                            <button class="">13</button>
+                            <button class="">14</button>
+                            <button class="hoje">15</button>
+                            <button class="evento">16</button>
+                            <button class="">17</button>
+                            <button class="">18</button>
+                            <button class="">19</button>
+                            <button class="">20</button>
+                            <button class="">21</button>
+                            <button class="">22</button>
+                            <button class="">23</button>
+                            <button class="">24</button>
+                            <button class="">25</button>
+                            <button class="">26</button>
+                            <button class="">27</button>
+                            <button class="">28</button>
+                            <button class="">29</button>
+                            <button class="">30</button>
+                            <button class="">31</button>
+                        </div> -->
                 </div>
             </div>
         </section>
@@ -156,7 +210,6 @@
             <h3>Eventos próximos</h3>
 
             <div class="config-superior">
-                <button type="button" id="adicionar">+ Adicionar lembrete</button>
                 <button type="button" id="selecionar">Selecionar tudo</button>
                 <button type="button" id="excluir">Excluir</button>
             </div>
@@ -168,43 +221,17 @@
                     <p>Você não possui nenhum evento próximo.</p>
                 </div>
                 
-                <div class="lembrete">
-                    <b>Quinta-feira, 15 out. 2026</b>
-                    <hr>
-                    <p>Aula de língua portuguesa</p>
-                </div>
-
-                <div class="lembrete">
-                    <b>Sexta-feira, 23 out. 2026</b>
-                    <hr>
-                    <p>Aula de matemática</p>
-                </div>
-
-                <div class="lembrete">
-                    <b>Sábado, 24 out. 2026</b>
-                    <hr>
-                    <p>Aula de reforço de língua portuguesa</p>
-                </div>
+                <ul id="listaLembretes"></ul>
             </div>
         </section>
         
         <!-- Card de criação de eventos -->
         <section class="criar-evento">
             <h3>Criar evento</h3>
-
             <hr>
-
-            <div class="campo-principal">
-                <form action="">
-                    <label for="">Lembrete</label>
-                    <input type="text">
-
-                    <label for="">Data</label>
-                    <input type="date">
-
-                    <button type="button">Salvar lembrete</button>
-                </form>
-            </div>
+            <input type="date" id="dataSelecionada">
+            <input type="text" id="textoLembrete" placeholder="Digite seu lembrete...">
+            <button id="adicionarLembrete">Adicionar</button>
         </section>
     </div>
 
