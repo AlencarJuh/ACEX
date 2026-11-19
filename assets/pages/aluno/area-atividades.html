@@ -10,6 +10,7 @@
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
     <script src="../../script/menu.js" defer></script>
     <script src="../../script/tema.js" defer></script>
+    <script src="../../script/area-atividades.js" defer></script>
 </head>
 
 <body>
@@ -86,96 +87,43 @@
     <!--Página inicial-->
     <div class="tela-inicial">
 
-        <!--Card de área de atividade-->
-        <section class="area-atividades">
-            <h3>Área de atividades</h3>
 
-            <form class="config-superior-filtros">
-                <label> <input type="checkbox"> Língua Portuguesa</label>
-                <label> <input type="checkbox"> Matemática</label>
-                <label> <input type="checkbox"> Pendentes</label>
-                <label> <input type="checkbox"> Atrasadas</label>
-                <label> <input type="checkbox"> Concluídas</label>
-                <button type="reset">Limpar filtros</button>
-            </form>
+    <!-- Seção Área de atividades -->
+    <section class="area-atividades">
+        <h3>Área de atividades</h3>
+        <hr>
 
-            <hr>
+        <div class="campo-principal">
+            <button type="button" id="adicionar-atividade">
+                + Adicionar atividade
+            </button>
 
-            <div class="campo-principal">
-
-                <div class="sem-atividades">Oba, você não possui nenhuma atividade pendente!</div>
-
-                <div class="atividade">
-                    <h4 class="nome-atividade">Interpretação de Texto</h4>
-                    <p class="disciplina-atividade cabecalho">Língua portuguesa | Rafael Martins Costa</p>
-                    <span class="pazo-atividade cabecalho">
-                        <b>Abre:</b> Segunda-feira, 12 out 2026, 08:00
-                         | 
-                        <b>Vence: </b> Sexta-feira, 16 out 2026, 23:59
-                    </span>
-                    <p class="status cabecalho"><b>Status: </b>Pendente</p>
-                    <hr>
-                    <p class="descricao-aividade">Leia um texto curto e responda a perguntas sobre seu conteúdo, identificando as ideias principais e desenvolvendo suas habilidades de leitura e compreensão.</p>
-                    <a href="" target="_blank">⨽ Anexo 1 - Texto</a>
-                    <a href="" target="_blank">⨽ Anexo 2 - Questões</a>
-                    <label>Enviar arquivo
-                        <input type="file">
-                    </label>
-                    <button> ▴ Menos detalhes</button>
-                </div>
-
-                <div class="atividade">
-                    <h4 class="nome-atividade">Operações Matemáticas Básicas</h4>
-                    <p class="disciplina-atividade cabecalho">Matemática | Mariana Alves Santos</p>
-                    <span class="pazo-atividade cabecalho">
-                        <b>Abre:</b> Segunda-feira, 12 out 2026, 08:00
-                         | 
-                        <b>Vence: </b> Sexta-feira, 23 out 2026, 23:59
-                    </span>
-                    <p class="status cabecalho"><b>Status: </b>Pendente</p>
-                    <hr>
-                    <p class="descricao-aividade">Resolva exercícios de adição, subtração, multiplicação e divisão para desenvolver o raciocínio lógico e fortalecer suas habilidades matemáticas.</p>
-                    <a href="" target="_blank">⨽ Questões de matemática</a>
-                    <label>Enviar arquivo
-                        <input type="file">
-                    </label>
-                    <button> ▴ Menos detalhes</button>
-                </div>
-                
+            <div class="vazio">Não há atividades salvas!</div>
+            
+            <div id="lista-atividades" class="lista-arquivos">
+                <!-- Arquivos adicionados serão exibidos aqui -->
             </div>
+        </div>
+    </section>
+    
+    <!-- Seção Biblioteca de conteúdos -->
+    <section class="biblioteca-conteudos">
+        <h3>Biblioteca de conteúdos</h3>
+        <hr>
+        
+        <div class="campo-principal">
+            <button type="button" id="adicionar-conteudo">
+                + Adicionar conteúdo
+            </button>
+            
+            <div class="vazio">Não há canteúdos salvos!</div>
 
-        </section>
-
-        <!--Card de área de atividade-->
-        <section class="biblioteca-conteudos">
-            <h3>Biblioteca de conteúdos</h3>
-
-            <div class="config-superior">
-                <button type="button" id="adicionar">+ Adicionar conteúdo</button>
-                <button type="button" id="selecionar">Selecionar tudo</button>
-                <button type="button" id="excluir">Excluir</button>
+            <div id="lista-conteudos" class="lista-arquivos">
+                <!-- Arquivos adicionados serão exibidos aqui -->
             </div>
+        </div>
+    </section>
 
-            <div class="config-superior-filtros">
-                <button>Língua Portuguesa</button>
-                <button>Matemática</button>
-                <button>Limpar filtros</button>
-            </div>
-
-            <hr>
-
-            <div class="campo-principal">
-                <span class="conteudo">
-                <input type="checkbox" name="" id="">
-                    Contúdo aula 1 | Matemática
-                </span>
-                
-                <span class="conteudo">
-                    <input type="checkbox" name="" id="">
-                    Contúdo de fixação | Língua portuguesa
-                </span>
-            </div>
-        </section>
     </div>
 
     <!-- Container de menus (Notificações, configurações e perfil) -->

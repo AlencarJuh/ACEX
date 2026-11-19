@@ -5,7 +5,8 @@
 
 const ano = 2026;
 const hoje = new Date();
-let mesAtual = hoje.getMonth();
+
+let mesAtual = hoje.getFullYear() === ano ? hoje.getMonth() : 0;
 let dataSelecionada = formatarData(hoje);
 
 // Recupera os lembretes armazenados
@@ -19,7 +20,6 @@ const nomesMeses = [
     "Julho", "Agosto", "Setembro",
     "Outubro", "Novembro", "Dezembro"
 ];
-
 
 // ======================================
 // ELEMENTOS HTML
@@ -35,13 +35,14 @@ const botaoAdicionar = document.getElementById("adicionarLembrete");
 const listaLembretes = document.getElementById("listaLembretes");
 
 // ======================================
-// FUNÇÃO PARA FORMATAR DATAS
+// FORMATAR DATAS
 // ======================================
 
 function formatarData(data) {
     const dia = String(data.getDate()).padStart(2, "0");
     const mes = String(data.getMonth() + 1).padStart(2, "0");
     const anoData = data.getFullYear();
+
     return `${anoData}-${mes}-${dia}`;
 }
 
@@ -50,36 +51,35 @@ function formatarData(data) {
 // ======================================
 
 function gerarCalendario() {
-    // Limpa os dias anteriores
+
     elementoDias.innerHTML = "";
 
     // Atualiza o título
     elementoMesAno.textContent =
         `${nomesMeses[mesAtual]} de ${ano}`;
 
-    // Primeiro dia do mês
+    // Primeiro e último dia do mês
     const primeiroDia = new Date(ano, mesAtual, 1);
-
-    // Último dia do mês
     const ultimoDia = new Date(ano, mesAtual + 1, 0);
 
-    // Dia da semana em que o mês começa
     const diaInicial = primeiroDia.getDay();
-
-    // Quantidade de dias do mês
     const quantidadeDias = ultimoDia.getDate();
 
     // Espaços vazios antes do primeiro dia
     for (let i = 0; i < diaInicial; i++) {
+
         const vazio = document.createElement("div");
         vazio.classList.add("dia-vazio");
+
         elementoDias.appendChild(vazio);
     }
 
-    // Criação dos dias do mês
+    // Criação dos dias
     for (let dia = 1; dia <= quantidadeDias; dia++) {
+
         const data = new Date(ano, mesAtual, dia);
         const dataFormatada = formatarData(data);
+
         const elementoDia = document.createElement("button");
 
         elementoDia.textContent = dia;
@@ -96,14 +96,12 @@ function gerarCalendario() {
             lembretes[dataFormatada] &&
             lembretes[dataFormatada].length > 0
         ) {
-
             elementoDia.classList.add("tem-lembrete");
         }
 
         // Seleciona o dia
         elementoDia.addEventListener("click", function () {
             selecionarData(dataFormatada);
-
         });
 
         elementoDias.appendChild(elementoDia);
@@ -112,7 +110,6 @@ function gerarCalendario() {
     // Controla os limites de navegação
     botaoAnterior.disabled = mesAtual === 0;
     botaoProximo.disabled = mesAtual === 11;
-
 }
 
 // ======================================
@@ -121,14 +118,14 @@ function gerarCalendario() {
 
 function selecionarData(data) {
 
-    // Verifica se a data pertence a 2026
     const partes = data.split("-");
 
     const anoSelecionado = Number(partes[0]);
     const mesSelecionado = Number(partes[1]);
 
+    // Verifica se a data pertence a 2026
     if (
-        anoSelecionado !== 2026 ||
+        anoSelecionado !== ano ||
         mesSelecionado < 1 ||
         mesSelecionado > 12
     ) {
@@ -138,16 +135,14 @@ function selecionarData(data) {
     // Atualiza a data selecionada
     dataSelecionada = data;
 
-    // Atualiza o mês exibido no calendário
+    // Atualiza o mês exibido
     mesAtual = mesSelecionado - 1;
 
-    // Atualiza o input date
+    // Atualiza o campo de data
     elementoDataSelecionada.value = data;
 
-    // Atualiza o calendário
+    // Atualiza o calendário e os lembretes
     gerarCalendario();
-
-    // Atualiza os lembretes
     mostrarLembretes();
 }
 
@@ -156,12 +151,14 @@ function selecionarData(data) {
 // ======================================
 
 function adicionarLembrete() {
+
     if (!dataSelecionada) {
         alert("Selecione uma data no calendário.");
         return;
     }
 
     const texto = campoLembrete.value.trim();
+
     if (texto === "") {
         alert("Digite um lembrete.");
         return;
@@ -178,7 +175,7 @@ function adicionarLembrete() {
         texto: texto
     });
 
-    // Salva os dados no navegador
+    // Salva no navegador
     salvarLembretes();
 
     // Limpa o campo
@@ -187,49 +184,40 @@ function adicionarLembrete() {
     // Atualiza as informações
     mostrarLembretes();
     gerarCalendario();
-
 }
 
 // ======================================
 // EXIBIR LEMBRETES
 // ======================================
 
-
 function mostrarLembretes() {
 
     listaLembretes.innerHTML = "";
 
-    // Obtém a data atual
-    const hoje = formatarData(new Date());
-
-    // Organiza todos os lembretes futuros
+    // Obtém todas as datas que possuem lembretes
     const eventos = Object.entries(lembretes)
 
+        // Mantém todas as datas com lembretes cadastrados
         .filter(([data, lista]) => {
-
-            return data >= hoje && lista.length > 0;
-
+            return lista.length > 0;
         })
 
+        // Organiza as datas em ordem cronológica
         .sort(([dataA], [dataB]) => {
-
             return dataA.localeCompare(dataB);
-
         });
 
-
-    // Verifica se existem eventos próximos
+    // Verifica se existem eventos cadastrados
     if (eventos.length === 0) {
 
         const item = document.createElement("li");
 
-        item.textContent = "Nenhum evento próximo cadastrado";
+        item.textContent = "Nenhum evento cadastrado.";
 
         listaLembretes.appendChild(item);
 
         return;
     }
-
 
     // Percorre todas as datas
     eventos.forEach(([data, lista]) => {
@@ -240,97 +228,69 @@ function mostrarLembretes() {
             const item = document.createElement("li");
 
             const conteudo = document.createElement("div");
-
             const dataEvento = document.createElement("strong");
-
             const texto = document.createElement("span");
 
-
             // Formata a data
-            const [ano, mes, dia] = data.split("-");
+            const [anoEvento, mes, dia] = data.split("-");
 
-            dataEvento.textContent = `${dia}/${mes}/${ano}`;
-
+            dataEvento.textContent = `${dia}/${mes}/${anoEvento}`;
             texto.textContent = lembrete.texto;
-
 
             // Organiza as informações
             conteudo.classList.add("evento-info");
 
             conteudo.appendChild(dataEvento);
-
             conteudo.appendChild(texto);
-
 
             // Botão de exclusão
             const botaoExcluir = document.createElement("button");
 
             botaoExcluir.textContent = "Excluir";
-
             botaoExcluir.type = "button";
 
-            botaoExcluir.addEventListener("click", function() {
-
+            botaoExcluir.addEventListener("click", function () {
                 excluirLembrete(data, lembrete.id);
-
             });
 
-
             item.appendChild(conteudo);
-
             item.appendChild(botaoExcluir);
 
             listaLembretes.appendChild(item);
-
         });
-
     });
-
 }
-
 
 // ======================================
 // EXCLUIR LEMBRETE
 // ======================================
 
-
 function excluirLembrete(data, id) {
 
-    // Remove o lembrete da data correspondente
+    // Remove o lembrete correspondente
     lembretes[data] = lembretes[data].filter(lembrete => {
-
         return lembrete.id !== id;
-
     });
-
 
     // Remove a data caso não existam mais lembretes
     if (lembretes[data].length === 0) {
-
         delete lembretes[data];
-
     }
-
 
     // Atualiza o armazenamento
     salvarLembretes();
 
-
-    // Atualiza a listagem
+    // Atualiza a listagem e o calendário
     mostrarLembretes();
-
-
-    // Atualiza os indicadores do calendário
     gerarCalendario();
-
 }
-
 
 // ======================================
 // SALVAR NO LOCALSTORAGE
 // ======================================
 
 function salvarLembretes() {
+
     localStorage.setItem(
         "lembretesCalendario",
         JSON.stringify(lembretes)
@@ -341,49 +301,45 @@ function salvarLembretes() {
 // NAVEGAÇÃO ENTRE OS MESES
 // ======================================
 
-botaoAnterior.addEventListener("click", function() {
+botaoAnterior.addEventListener("click", function () {
+
     if (mesAtual > 0) {
         mesAtual--;
         gerarCalendario();
     }
-
 });
 
+botaoProximo.addEventListener("click", function () {
 
-botaoProximo.addEventListener("click", function() {
     if (mesAtual < 11) {
         mesAtual++;
         gerarCalendario();
     }
-
 });
 
 // ======================================
-// EVENTO DE ADICIONAR LEMBRETE
+// EVENTOS DOS CAMPOS
 // ======================================
 
+// Botão de adicionar lembrete
 botaoAdicionar.addEventListener("click", adicionarLembrete);
 
 // Permite adicionar pressionando Enter
-campoLembrete.addEventListener("keydown", function(event) {
+campoLembrete.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter") {
         adicionarLembrete();
-
     }
-
 });
 
-elementoDataSelecionada.addEventListener("change", function() {
+// Permite alterar a data pelo campo de seleção
+elementoDataSelecionada.addEventListener("change", function () {
 
     const novaData = this.value;
 
     if (novaData) {
-
         selecionarData(novaData);
-
     }
-
 });
 
 // ======================================
