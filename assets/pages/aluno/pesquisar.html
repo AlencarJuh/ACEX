@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSAberCampo | Início</title>
+    <link rel="stylesheet" href="../../styles/pagina-principal.css">
+    <link rel="stylesheet" href="../../styles/pesquisar.css">
+    <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
+    <link rel="stylesheet" href="../../styles/calendario.css">
+
+    <!-- ===== Scripts ===== -->
+    <!-- Menus de configuração -->
+    <script src="../../script/menu.js" defer></script>
+    <script type="module" src="../../script/perfil.js" defer></script>
+    <script type="module" src="../../script/excluir-conta.js" defer></script>
+    <script type="module" src="../../script/notificacoes.js" defer></script>
+    <script type="module" src="../../script/privacidade.js" defer></script>
+
+    <!-- Tema claro/escuro -->
+    <script src="../../script/tema.js" defer></script>
+
+    <!-- Pesquisar perfis-->
+    <script type="module" src="../../script/pesquisar.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Menu lateral -->
+    <aside>
+
+        <header>
+            <!-- Logotipo -->
+            <a href="inicio.html" id="logo">FSAberCampo</a>
+
+        </header>
+
+        <!-- Lista de links do menu lateral -->
+        <ul class="aside-lista-guias">
+
+            <!-- Início -->
+            <li class="aside-inicio">
+                <a href="inicio.html">
+                    <img src="../../icons/início.png" alt="ìcone de casa">
+                    <span>Início</span>
+                </a>
+            </li>
+
+            <!-- Professores -->
+            <li class="aside-professores">
+                <a href="meus-professores.html">
+                    <img src="../../icons/alunos.png" alt="ìcone de pessoa com chapéu de formatura">
+                    <span>Meus professores</span>
+                </a>
+            </li>
+
+            <!-- Área de atividades -->
+            <li class="aside-atividades">
+                <a href="area-atividades.html">
+                    <img src="../../icons/atividades.png" alt="ìcone de atividade e lápis">
+                    <span>Área de atividades</span>
+                </a>
+            </li>
+
+            <!-- Calendário / lembretes -->
+            <li class="aside-calendario">
+                <a href="calendario.html">
+                    <img src="../../icons/calendário.png" alt="ìcone de calendário">
+                    <span>Calendário / lembretes</span>
+                </a>
+            </li>
+
+            <!-- Pesquisa -->
+            <li class="aside-pesquisar">
+                <a href="pesquisar.html">
+                    <img src="../../icons/lupa.png" alt="ìcone de lupa">
+                    <span>Pesquisar</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Notificações, configuração e perfil -->
+        <ul class="aside-lista-configs">
+            <li>
+                <button type="button" id="botao-notificacoes">
+                    <img src="../../icons/sino.png" alt="">
+                    <p>Notificações</p>
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="botao-configuracoes">
+                    <img src="../../icons/configurações.png" alt="">
+                    <p>Configurações</p>
+                </button>
+            </li>
+
+            <li>
+                <button type="button" id="botao-perfil">
+                    <img src="../../icons/perfil.png" alt="">
+                    <p>Perfil</p>
+                </button>
+            </li>
+        </ul>
+    </aside>
+
+    <!--Página inicial-->
+    <div class="tela-inicial">
+
+        <!--Card de pesquisa-->
+        <section class="campo-principal">
+
+            <h3>Pesquisar</h3>
+
+            <!-- Caixa de pesquisa -->
+            <div class="input-pesquisar">
+                <label for="nav-pesquisar"> Input de pesquisa</label>
+                <img src="../../icons/lupa.png" alt="">
+                <input id="nav-pesquisar" type="search" placeholder="Pesquisar">
+            </div>
+
+            <hr>
+
+            <!-- resultados da pesquisa -->
+            <div class="resultados"></div>
+
+        </section>
+    </div>
+
+    <!-- Container de menus (Notificações, configurações e perfil) -->
+    <div id="container-menus">
+
+        <!-- Container de notificações -->
+        <div id="container-notificacoes">
+            <h2>Notificações</h2>
+            <button class="botao-fechar">x</button>
+            
+            <div class="notificacoes-config-superior">
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="marcar-lida">Marcar como lida</button>
+                <button type="button" id="excluir-notificacoes">Excluir</button>
+            </div>
+
+            <hr>
+
+            <section class="campo-notificacoes">
+
+                <div class="vazio">
+                    Você não possui notificações!
+                </div>
+
+                <div class="container-notificacoes">
+                </div>
+            </section>
+
+            <hr>
+
+            <div class="notificacoes-config-inferior">
+                <button id="configuracoes-notificacoes-atalho">
+                    <img src="../../icons/configurações.png" alt="Ícone de engrenagem (configurações)">
+                    Configurações
+                </button>
+            </div>
+        </div>
+
+        <!-- Container de configurações -->
+        <div id="container-configuracoes">
+            <h2>Configurações</h2>
+            <button class="botao-fechar">x</button>
+
+            <form action="">
+                <div class="notificacoes">
+                    <h3>Notificações</h3>
+
+                    <label>
+                        <input type="checkbox">
+                        Notificações no aplicativo
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Notificações de push
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Notificações por E-mail
+                    </label>
+                </div>
+
+                <hr>
+
+                <div class="preferencias">
+                    <h3>Layout</h3>
+
+                    <!-- Seletor de tema claro/escuro -->
+                    <label for="seletor-tema">Tema</label>
+                    <select class="seletor-tema" id="seletor-tema">
+                        <option value="sistema" selected>Padrão do Sistema</option>
+                        <option value="claro">Claro</option>
+                        <option value="escuro">Escuro</option>
+                    </select>
+                </div>
+
+                <hr>
+
+                <div class="ajuda">
+                    <h3>Ajuda e feedback</h3>
+                    <ul>
+                        <li><a href="../termos-politica.html" target="_blank">Termos de Uso e Ploítica de
+                                Privacidade</a></li>
+                        <li><a href="../mensagens.html" target="_blank">Sugerir melhoria</a></li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <!-- Container de perfil -->
+        <div id="container-perfil">
+            <h2>Perfil</h2>
+            <button class="botao-fechar">x</button>
+
+            <section class="perfil">
+
+                <div class="campo-perfil">
+                    <label for="nome-perfil">Nome</label>
+                    <input type="text" id="nome-perfil" placeholder="Nome do usuário">
+                </div>
+
+                <div class="campo-perfil">
+                    <label>Foto de perfil</label>
+
+                    <div class="foto-perfil">
+                        <label for="foto-perfil-input" class="foto-perfil-upload" title="Alterar foto de perfil">
+                            <img id="foto-perfil-preview" src="../../icons/user.png" alt="Foto de perfil">
+                            <span class="icone-editar-foto">✎</span>
+                        </label>
+
+                        <input type="file" id="foto-perfil-input" accept="image/png, image/jpeg, image/webp">
+                    </div>
+                </div>
+
+                <div class="campo-perfil">
+                    <label for="bio-perfil">Bio</label>
+                    <textarea id="bio-perfil" placeholder="Adicionar uma biografia"></textarea>
+                </div>
+
+                <button id="botao-salvar-perfil" type="button">
+                    Salvar alterações
+                </button>
+            </section>
+
+            <hr>
+
+            <section class="privacidade">
+                <h3>Privacidade</h3>
+                <label for="email-atual">E-mail</label>
+                <input type="email" id="email-atual" placeholder="E-mail atual" autocomplete="email" required>
+                <button type="button" id="botao-alterar-email">Alterar e-mail</button>
+
+                <label for="nova-senha">Nova senha</label>
+                <input type="password" id="nova-senha" placeholder="Digite a nova senha" autocomplete="new-password">
+
+                <label for="confirmar-nova-senha">Confirmar nova senha</label>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirme a nova senha"
+                    autocomplete="new-password">
+                <button type="button" id="botao-alterar-senha">Alterar senha</button>
+            </section>
+
+            <hr>
+
+            <section class="sessao">
+                <h3>Sessão</h3>
+                <a href="../login.html" id="botao-desconectar-conta">Desconectar</a>
+                <button id="botao-excluir-conta">Excluir conta</button>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>

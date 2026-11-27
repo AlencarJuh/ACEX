@@ -8,27 +8,29 @@
     <link rel="stylesheet" href="../../styles/pagina-principal.css">
     <link rel="stylesheet" href="../../styles/aluno/inicio.css">
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
+
+    <!-- ===== Scripts ===== -->
+    <!-- Menus de configuração -->
     <script src="../../script/menu.js" defer></script>
+    <script type="module" src="../../script/perfil.js" defer></script>
+    <script type="module" src="../../script/excluir-conta.js" defer></script>
+    <script type="module" src="../../script/notificacoes.js" defer></script>
+    <script type="module" src="../../script/privacidade.js" defer></script>
+    <!-- Tema claro/escuro -->
     <script src="../../script/tema.js" defer></script>
-    <!-- <script src="../../script/calendario.js" defer></script>
-    <script src="../../script/area-atividades.js" defer></script> -->
+
+    <!-- Itens de visualização do dashboard -->
+    <script src="../../script/mini-calendario.js" defer></script>
+    <script src="../../script/eventos-proximos.js" defer></script>
+    <script type="module" src="../../script/inicio-atividades.js"></script>
 </head>
 
 <body>
-
     <!-- Menu lateral -->
     <aside>
-
         <header>
             <!-- Logotipo -->
             <a href="inicio.html" id="logo">FSAberCampo</a>
-
-            <!-- Caixa de pesquisa -->
-            <div class="input-pesquisar">
-                <label for="nav-pesquisar"> Input de pesquisa</label>
-                <img src="../../icons/lupa.png" alt="">
-                <input id="nav-pesquisar" type="search" placeholder="Pesquisar">
-            </div>
         </header>
 
         <!-- Lista de links do menu lateral -->
@@ -42,10 +44,18 @@
                 </a>
             </li>
 
+            <!-- Professores -->
+            <li class="aside-professores">
+                <a href="meus-professores.html">
+                    <img src="../../icons/alunos.png" alt="ìcone de pessoa com chapéu de formatura">
+                    <span>Meus professores</span>
+                </a>
+            </li>
+
             <!-- Área de atividades -->
             <li class="aside-atividades">
                 <a href="area-atividades.html">
-                    <img src="../../icons/atividades.png" alt="ìcone de casa">
+                    <img src="../../icons/atividades.png" alt="ìcone de atividade e lápis">
                     <span>Área de atividades</span>
                 </a>
             </li>
@@ -53,8 +63,16 @@
             <!-- Calendário / lembretes -->
             <li class="aside-calendario">
                 <a href="calendario.html">
-                    <img src="../../icons/calendário.png" alt="ìcone de casa">
+                    <img src="../../icons/calendário.png" alt="ìcone de calendário">
                     <span>Calendário / lembretes</span>
+                </a>
+            </li>
+
+            <!-- Pesquisa -->
+            <li class="aside-pesquisar">
+                <a href="pesquisar.html">
+                    <img src="../../icons/lupa.png" alt="ìcone de lupa">
+                    <span>Pesquisar</span>
                 </a>
             </li>
 
@@ -90,8 +108,11 @@
 
         <!--Card de saudação-->
         <section class="saudacao">
-            <img id="profile-pic" src="../../images/relato1.jpg" alt="">
-            <p id="saudacao">Olá, <span id="user-name">Ana Beatriz</span>! </p>
+            <img id="profile-pic" src="../../icons/user.png" alt="">
+            <div>
+                <p id="saudacao">Olá, <span id="user-name"></span>!</p>
+                <p id="user-bio"></p>
+            </div>
         </section>
 
         <!--Card de área de atividade-->
@@ -101,31 +122,46 @@
             <hr>
 
             <div class="campo-principal">
+                <div class="vazio">Não há atividades salvas!</div>
 
-                
+                <div id="lista-atividades" class="lista-arquivos">
+                    <!-- Arquivos adicionados serão exibidos aqui -->
+                </div>
             </div>
         </section>
 
-        <!--Card de calendario-->
+        <!-- Card de calendário -->
         <section class="calendario">
-            <h3>Calendário</h3>
-
-            <hr>
-
             <div class="campo-principal">
-                <!-- PROVISÓRIO!!!!!!!!!!!!!!! -->
+                <div class="mini-calendario">
 
+                    <div class="mini-navegacao">
+                        <h4 id="miniMesAno"></h4>
+                    </div>
+
+                    <div class="mini-dias-semana">
+                        <span>D</span>
+                        <span>S</span>
+                        <span>T</span>
+                        <span>Q</span>
+                        <span>Q</span>
+                        <span>S</span>
+                        <span>S</span>
+                    </div>
+
+                    <div id="miniDiasCalendario" class="mini-dias-calendario"></div>
+                </div>
             </div>
         </section>
 
         <!--Card de eventos proximos-->
         <section class="eventos-proximos">
             <h3>Eventos próximos</h3>
-            <div class="campo-principal">
-                
-            </div>
+            <hr>
+            <ul id="lista-eventos-proximos">
+                <!-- Eventos carregados pelo JavaScript -->
+            </ul>
         </section>
-
     </div>
 
     <!-- Container de menus (Notificações, configurações e perfil) -->
@@ -135,37 +171,31 @@
         <div id="container-notificacoes">
             <h2>Notificações</h2>
             <button class="botao-fechar">x</button>
-
+            
             <div class="notificacoes-config-superior">
-                <button id="selecionar-tudo">Selecionar tudo</button>
-                <button id="marcar-como-lida">Marcar como lida</button>
-                <button id="excluir-notificacoes">Excluir</button>
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="marcar-lida">Marcar como lida</button>
+                <button type="button" id="excluir-notificacoes">Excluir</button>
             </div>
 
             <hr>
 
             <section class="campo-notificacoes">
-                <label class="notificacao-nao-lida">
-                    <input type="checkbox" name="" id="">
-                    Alerta: Novo dispositivo conectado!
-                </label>
-                <label class="notificacao-lida">
-                    <input type="checkbox" name="" id="">
-                    Bem vindo(a) ao FSAberCampo!
-                </label>
+
+                <div class="vazio">
+                    Você não possui notificações!
+                </div>
+
+                <div class="container-notificacoes">
+                </div>
             </section>
 
             <hr>
 
             <div class="notificacoes-config-inferior">
                 <button id="configuracoes-notificacoes-atalho">
-                    <img src="../../icons/configurações.png" alt="">
+                    <img src="../../icons/configurações.png" alt="Ícone de engrenagem (configurações)">
                     Configurações
-                </button>
-
-                <button id="lixeira-notificacoes">
-                    <img src="../../icons/lixeira.png" alt="Ícone de uma lixeira">
-                    Lixeira
                 </button>
             </div>
         </div>
@@ -173,27 +203,26 @@
         <!-- Container de configurações -->
         <div id="container-configuracoes">
             <h2>Configurações</h2>
-            <button class="botao-fechar">x</button>
+            <button class="botao-fechar" type="button">x</button>
 
-            <form action="">
+            <form>
                 <div class="notificacoes">
                     <h3>Notificações</h3>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="notificacoes-aplicativo">
                         Notificações no aplicativo
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="notificacoes-push">
                         Notificações de push
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="notificacoes-email">
                         Notificações por E-mail
                     </label>
-
                 </div>
 
                 <hr>
@@ -201,34 +230,34 @@
                 <div class="preferencias">
                     <h3>Layout</h3>
 
-                    <!-- Seletor de tema claro/escuro -->
                     <label for="seletor-tema">Tema</label>
+
                     <select class="seletor-tema" id="seletor-tema">
-                        <option value="sistema" selected>Padrão do sistema</option>
+                        <option value="sistema">Padrão do Sistema</option>
                         <option value="claro">Claro</option>
                         <option value="escuro">Escuro</option>
                     </select>
-
-                    <label for="tamanho-fonte">Tamanho da fonte</label>
-                    <span>
-                        <button type="button" aria-label="diminuir-fonte" id="diminuir-fonte">-</button>
-                        <input type="number" name="" id="tamanho-fonte" value="16">
-                        <button type="button" aria-label="aumentar-fonte" id="aumentar-fonte">+</button>
-                    </span>
                 </div>
-                
+
                 <hr>
-                
+
                 <div class="ajuda">
                     <h3>Ajuda e feedback</h3>
+
                     <ul>
-                        <li><a href="">Termos de Uso</a></li>
-                        <li><a href="">Política de Privacidade</a></li>
-                        <li><a href="">Sugerir melhoria</a></li>
+                        <li>
+                            <a href="../termos-politica.html" target="_blank">
+                                Termos de Uso e Política de Privacidade
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="../mensagens.html" target="_blank">
+                                Sugerir melhoria
+                            </a>
+                        </li>
                     </ul>
                 </div>
-
-                <button>Salvar</button>
             </form>
         </div>
 
@@ -238,38 +267,61 @@
             <button class="botao-fechar">x</button>
 
             <section class="perfil">
-                <a>Nome</a>
-                <a>Foto de perfil</a>
-                <a>Bio</a>
+
+                <div class="campo-perfil">
+                    <label for="nome-perfil">Nome</label>
+                    <input type="text" id="nome-perfil" placeholder="Nome do usuário">
+                </div>
+
+                <div class="campo-perfil">
+                    <label>Foto de perfil</label>
+
+                    <div class="foto-perfil">
+                        <label for="foto-perfil-input" class="foto-perfil-upload" title="Alterar foto de perfil">
+                            <img id="foto-perfil-preview" src="../../icons/user.png" alt="Foto de perfil">
+                            <span class="icone-editar-foto">✎</span>
+                        </label>
+
+                        <input type="file" id="foto-perfil-input" accept="image/png, image/jpeg, image/webp">
+                    </div>
+                </div>
+
+                <div class="campo-perfil">
+                    <label for="bio-perfil">Bio</label>
+                    <textarea id="bio-perfil" placeholder="Adicionar uma biografia"></textarea>
+                </div>
+
+                <button id="botao-salvar-perfil" type="button">
+                    Salvar alterações
+                </button>
             </section>
 
             <hr>
 
             <section class="privacidade">
                 <h3>Privacidade</h3>
-                <label>Confirmar E-mail</label>
-                <label>Alterar E-mail</label>
-                <label>Alterar senha</label>
-            </section>
+                <label for="email-atual">E-mail</label>
+                <input type="email" id="email-atual" placeholder="E-mail atual" autocomplete="email" required>
+                <button type="button" id="botao-alterar-email">Alterar e-mail</button>
 
-            <hr>
+                <label for="nova-senha">Nova senha</label>
+                <input type="password" id="nova-senha" placeholder="Digite a nova senha" autocomplete="new-password">
 
-            <section class="seguranca">
-                <h3>Segurança</h3>
-                <a>Autenticação em dois fatores</a>
-                <a>Dispositivos conectados</a>
+                <label for="confirmar-nova-senha">Confirmar nova senha</label>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirme a nova senha"
+                    autocomplete="new-password">
+                <button type="button" id="botao-alterar-senha">Alterar senha</button>
             </section>
 
             <hr>
 
             <section class="sessao">
                 <h3>Sessão</h3>
-                <button id="botao-desconectar-conta">Desconectar</button>
-                <button id="botao-desativar-conta">Desativar conta</button>
+                <a href="../login.html" id="botao-desconectar-conta">Desconectar</a>
                 <button id="botao-excluir-conta">Excluir conta</button>
             </section>
         </div>
     </div>
-
 </body>
+
 </html>

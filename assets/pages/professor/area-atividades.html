@@ -8,8 +8,20 @@
     <link rel="stylesheet" href="../../styles/pagina-principal.css">
     <link rel="stylesheet" href="../../styles/professor/area-atividades.css">
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
+
+    <!-- ===== Scripts ===== -->
+    <!-- Menus de configuração -->
     <script src="../../script/menu.js" defer></script>
+    <script type="module" src="../../script/perfil.js" defer></script>
+    <script type="module" src="../../script/excluir-conta.js" defer></script>
+    <script type="module" src="../../script/notificacoes.js" defer></script>
+    <script type="module" src="../../script/privacidade.js" defer></script>
+
+    <!-- Tema claro/escuro -->
     <script src="../../script/tema.js" defer></script>
+
+    <!-- Salvar atividades e conteúdos -->
+    <script type="module" src="../../script/area-atividades.js" defer></script>
 </head>
 
 <body>
@@ -20,13 +32,6 @@
         <header>
         <!-- Logotipo -->
             <a href="inicio.html" id="logo">FSAberCampo</a>
-
-            <!-- Caixa de pesquisa -->
-            <div class="input-pesquisar">
-                <label for="nav-pesquisar"> Input de pesquisa</label>
-                <img src="../../icons/lupa.png" alt="">
-                <input id="nav-pesquisar" type="search" placeholder="Pesquisar">
-            </div>
         </header>
 
         <!-- Lista de links do menu lateral -->
@@ -63,6 +68,14 @@
                     <span>Calendário / Lembretes</span>
                 </a>
             </li>
+
+            <!-- Pesquisa -->
+            <li class="aside-pesquisar">
+                <a href="pesquisar.html">
+                    <img src="../../icons/lupa.png" alt="ìcone de lupa">
+                    <span>Pesquisar</span>
+                </a>
+            </li>
         </ul>
 
         <!-- Notificações, configuração e perfil -->
@@ -96,90 +109,41 @@
     <!--Página inicial-->
     <div class="tela-inicial">
 
-        <!--Card de área de atividade-->
-        <section class="area-atividades">
-            <h3>Área de atividades</h3>
+        <!-- Seção Área de atividades -->
+    <section class="area-atividades">
+        <h3>Área de atividades</h3>
+        <hr>
 
-            <div class="config-superior-filtros">
-                <button>Língua Portuguesa</button>
-                <button>Matemática</button>
-                <button>Pendentes</button>
-                <button>Atrasadas</button>
-                <button>Concluídas</button>
-                <button>Limpar filtros</button>
-            </div>
+        <div class="campo-principal">
+            <button type="button" id="adicionar-atividade">
+                + Adicionar atividade
+            </button>
 
-            <hr>
-
-            <div class="campo-principal">
-                <div class="atividade">
-                    <h4 class="nome-atividade">Operações Matemáticas Básicas</h4>
-                    <p class="disciplina-atividade cabecalho">Matemática | Mariana Alves Santos</p>
-                    <span class="pazo-atividade cabecalho">
-                        <b>Abre:</b> Segunda-feira, 12 out 2026, 08:00
-                         | 
-                        <b>Vence: </b> Sexta-feira, 23 out 2026, 23:59
-                    </span>
-                    <p class="status cabecalho"><b>Aluno: </b>Ana Beatriz Souza</p>
-                    <p class="status cabecalho"><b>Status: </b>Pendente</p>
-                    <hr>
-                    <p class="descricao-aividade">Resolva exercícios de adição, subtração, multiplicação e divisão para desenvolver o raciocínio lógico e fortalecer suas habilidades matemáticas.</p>
-                    <a href="" target="_blank">⨽ Questões de matemática</a>
-                    <button> ▴ Menos detalhes</button>
-                </div>
-            </div>
+            <div class="vazio">Não há atividades salvas!</div>
             
-        </section>
+            <div id="lista-atividades" class="lista-arquivos">
+                <!-- Arquivos adicionados serão exibidos aqui -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção Biblioteca de conteúdos -->
+    <section class="biblioteca-conteudos">
+        <h3>Biblioteca de conteúdos</h3>
+        <hr>
         
-        <!--Card de biblioteca de conteúdos-->
-        <section class="biblioteca-conteudos">
-            <h3>Biblioteca de conteúdos</h3>
-
-            <div class="config-superior">
-                <button type="button" id="adicionar">+ Adicionar conteúdo</button>
-                <button type="button" id="selecionar">Selecionar tudo</button>
-                <button type="button" id="excluir">Excluir</button>
-            </div>
-
-            <div class="config-superior-filtros">
-                <button>Língua Portuguesa</button>
-                <button>Matemática</button>
-                <button>Limpar filtros</button>
-            </div>
-
-            <hr>
-
-            <div class="campo-principal">
-                <span class="conteudo">
-                <input type="checkbox" name="" id="">
-                    Contúdo aula 1 | Matemática
-                </span>
-            </div>
+        <div class="campo-principal">
+            <button type="button" id="adicionar-conteudo">
+                + Adicionar conteúdo
+            </button>
             
-        </section>
+            <div class="vazio">Não há canteúdos salvos!</div>
 
-        <!--Card de biblioteca de atividades-->
-        <section class="biblioteca-atividades">
-            <h3>Biblioteca de atividades</h3>
-
-            <div class="config-superior">
-                <button type="button" id="adicionar">+ Adicionar atividade</button>
-                <button type="button" id="selecionar">Selecionar tudo</button>
-                <button type="button" id="excluir">Excluir</button>
+            <div id="lista-conteudos" class="lista-arquivos">
+                <!-- Arquivos adicionados serão exibidos aqui -->
             </div>
-
-            <hr>
-
-            <div class="campo-principal">
-                <div class="atividade">
-                    <h4 class="nome-atividade">Operações Matemáticas Básicas</h4>
-                    <p class="disciplina-atividade cabecalho">Matemática</p>
-                    <hr>
-                    <a href="" target="_blank">⨽ Questões de matemática</a>
-                </div>
-            </div>
-
-        </section>
+        </div>
+    </section>
 
     </div>
 
@@ -191,37 +155,31 @@
         <div id="container-notificacoes">
             <h2>Notificações</h2>
             <button class="botao-fechar">x</button>
-
+            
             <div class="notificacoes-config-superior">
-                <button id="selecionar-tudo">Selecionar tudo</button>
-                <button id="marcar-como-lida">Marcar como lida</button>
-                <button id="excluir-notificacoes">Excluir</button>
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="marcar-lida">Marcar como lida</button>
+                <button type="button" id="excluir-notificacoes">Excluir</button>
             </div>
 
             <hr>
 
             <section class="campo-notificacoes">
-                <label class="notificacao-nao-lida">
-                    <input type="checkbox" name="" id="">
-                    Alerta: Novo dispositivo conectado!
-                </label>
-                <label class="notificacao-lida">
-                    <input type="checkbox" name="" id="">
-                    Bem vindo(a) ao FSAberCampo!
-                </label>
+
+                <div class="vazio">
+                    Você não possui notificações!
+                </div>
+
+                <div class="container-notificacoes">
+                </div>
             </section>
 
             <hr>
 
             <div class="notificacoes-config-inferior">
                 <button id="configuracoes-notificacoes-atalho">
-                    <img src="../../icons/configurações.png" alt="">
+                    <img src="../../icons/configurações.png" alt="Ícone de engrenagem (configurações)">
                     Configurações
-                </button>
-
-                <button id="lixeira-notificacoes">
-                    <img src="../../icons/lixeira.png" alt="Ícone de uma lixeira">
-                    Lixeira
                 </button>
             </div>
         </div>
@@ -249,42 +207,32 @@
                         <input type="checkbox">
                         Notificações por E-mail
                     </label>
-
                 </div>
 
                 <hr>
 
                 <div class="preferencias">
                     <h3>Layout</h3>
-                    
+
                     <!-- Seletor de tema claro/escuro -->
                     <label for="seletor-tema">Tema</label>
                     <select class="seletor-tema" id="seletor-tema">
-                        <option value="sistema" selected>Padrão do sistema</option>
+                        <option value="sistema" selected>Padrão do Sistema</option>
                         <option value="claro">Claro</option>
                         <option value="escuro">Escuro</option>
                     </select>
-
-                    <label for="tamanho-fonte">Tamanho da fonte</label>
-                    <span>
-                        <button type="button" aria-label="diminuir-fonte" id="diminuir-fonte">-</button>
-                        <input type="number" name="" id="tamanho-fonte" value="16">
-                        <button type="button" aria-label="aumentar-fonte" id="aumentar-fonte">+</button>
-                    </span>
                 </div>
-                
+
                 <hr>
-                
+
                 <div class="ajuda">
                     <h3>Ajuda e feedback</h3>
                     <ul>
-                        <li><a href="">Termos de Uso</a></li>
-                        <li><a href="">Política de Privacidade</a></li>
-                        <li><a href="">Sugerir melhoria</a></li>
+                        <li><a href="../termos-politica.html" target="_blank">Termos de Uso e Ploítica de
+                                Privacidade</a></li>
+                        <li><a href="../mensagens.html" target="_blank">Sugerir melhoria</a></li>
                     </ul>
                 </div>
-
-                <button>Salvar</button>
             </form>
         </div>
 
@@ -294,38 +242,60 @@
             <button class="botao-fechar">x</button>
 
             <section class="perfil">
-                <a>Nome</a>
-                <a>Foto de perfil</a>
-                <a>Bio</a>
+
+                <div class="campo-perfil">
+                    <label for="nome-perfil">Nome</label>
+                    <input type="text" id="nome-perfil" placeholder="Nome do usuário">
+                </div>
+
+                <div class="campo-perfil">
+                    <label>Foto de perfil</label>
+
+                    <div class="foto-perfil">
+                        <label for="foto-perfil-input" class="foto-perfil-upload" title="Alterar foto de perfil">
+                            <img id="foto-perfil-preview" src="../../icons/user.png" alt="Foto de perfil">
+                            <span class="icone-editar-foto">✎</span>
+                        </label>
+
+                        <input type="file" id="foto-perfil-input" accept="image/png, image/jpeg, image/webp">
+                    </div>
+                </div>
+
+                <div class="campo-perfil">
+                    <label for="bio-perfil">Bio</label>
+                    <textarea id="bio-perfil" placeholder="Adicionar uma biografia"></textarea>
+                </div>
+
+                <button id="botao-salvar-perfil" type="button">
+                    Salvar alterações
+                </button>
             </section>
 
             <hr>
 
             <section class="privacidade">
                 <h3>Privacidade</h3>
-                <label>Confirmar E-mail</label>
-                <label>Alterar E-mail</label>
-                <label>Alterar senha</label>
-            </section>
+                <label for="email-atual">E-mail</label>
+                <input type="email" id="email-atual" placeholder="E-mail atual" autocomplete="email" required>
+                <button type="button" id="botao-alterar-email">Alterar e-mail</button>
 
-            <hr>
+                <label for="nova-senha">Nova senha</label>
+                <input type="password" id="nova-senha" placeholder="Digite a nova senha" autocomplete="new-password">
 
-            <section class="seguranca">
-                <h3>Segurança</h3>
-                <a>Autenticação em dois fatores</a>
-                <a>Dispositivos conectados</a>
+                <label for="confirmar-nova-senha">Confirmar nova senha</label>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirme a nova senha"
+                    autocomplete="new-password">
+                <button type="button" id="botao-alterar-senha">Alterar senha</button>
             </section>
 
             <hr>
 
             <section class="sessao">
                 <h3>Sessão</h3>
-                <button id="botao-desconectar-conta">Desconectar</button>
-                <button id="botao-desativar-conta">Desativar conta</button>
+                <a href="../login.html" id="botao-desconectar-conta">Desconectar</a>
                 <button id="botao-excluir-conta">Excluir conta</button>
             </section>
         </div>
     </div>
-
 </body>
 </html>

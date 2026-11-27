@@ -1,0 +1,157 @@
+@font-face {
+    font-family: "Montserrat";
+    src: url(../fonts/Montserrat-VariableFont_wght.ttf);
+}
+
+/*Rolagem de página suave*/
+html {
+    scroll-behavior: smooth;
+}
+
+/*Formatação para todos os elementos*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body * {
+    display: flex;
+    flex-direction: column;
+
+    /* Formatação geral dos textos*/
+    font-family: Montserrat;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+/*Formatação de títulos*/
+.titulo {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #07448a;
+}
+
+h1, h2 {
+    font-family: "Georgia";
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+a {
+    color: #24282c;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/*Formatação da barra de navegação*/
+nav {
+    flex-direction: row;
+    
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    height: 3rem;
+    padding: 0.5rem 1rem;
+
+    background-color: #ffffff;
+
+    * {
+        color: #24282c;
+    }
+
+    /*Logo na barra de navegação*/
+    #logo {
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+        font-size: 1.8rem;
+        color: #07448a;
+    }
+
+    #logo:hover {
+        text-decoration: none;
+    }
+
+    /*Lista de links da barra de navegação*/
+    ul {
+        flex-direction: row;
+        gap: 1.25rem;
+
+        align-items: center;
+    }
+
+    /*Botão "Entrar" da barra de navegação*/
+    #nav-entrar{
+        border: 1px solid #24282c;
+        border-radius: 10px;
+        padding: 0.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    /*Botão "Cadastrar" da barra de navegação*/
+    #nav-cadastrar {
+        background-color: #65fff2;
+        font-weight: bold;
+        padding: 0.5rem;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    #nav-cadastrar:hover, #nav-entrar:hover {
+        text-decoration: none;
+        transform: scale(1.1);
+    }
+}
+
+section, .introducao{
+    padding: 1rem 3rem;
+    gap: 1rem;
+}
+
+/*Rodapé*/
+footer {
+    background-color: #07448a;
+    padding: 1rem 3rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    * {
+        color: #ffffff;
+    }
+
+    h4 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 1.2rem;
+    }
+
+    .logo-footer {
+        grid-area: logo;
+        align-self: center;
+    }
+
+    .links-rapidos-footer {
+        grid-area: links;
+    }
+
+    .contatos-footer {
+        grid-area: contatos;
+    }
+
+    p {
+        grid-area: direitos;
+    }
+}

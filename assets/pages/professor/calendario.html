@@ -8,8 +8,20 @@
     <link rel="stylesheet" href="../../styles/pagina-principal.css">
     <link rel="stylesheet" href="../../styles/professor/calendario.css">
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
+
+    <!-- ===== Scripts ===== -->
+    <!-- Menus de configuração -->
     <script src="../../script/menu.js" defer></script>
+    <script type="module" src="../../script/perfil.js" defer></script>
+    <script type="module" src="../../script/excluir-conta.js" defer></script>
+    <script type="module" src="../../script/notificacoes.js" defer></script>
+    <script type="module" src="../../script/privacidade.js" defer></script>
+
+    <!-- Tema claro/escuro -->
     <script src="../../script/tema.js" defer></script>
+
+    <!-- Calendário interativo -->
+    <script src="../../script/calendario.js" defer></script>
 </head>
 
 <body>
@@ -21,12 +33,6 @@
         <!-- Logotipo -->
             <a href="inicio.html" id="logo">FSAberCampo</a>
 
-            <!-- Caixa de pesquisa -->
-            <div class="input-pesquisar">
-                <label for="nav-pesquisar"> Input de pesquisa</label>
-                <img src="../../icons/lupa.png" alt="">
-                <input id="nav-pesquisar" type="search" placeholder="Pesquisar">
-            </div>
         </header>
 
         <!-- Lista de links do menu lateral -->
@@ -61,6 +67,14 @@
                 <a href="calendario.html">
                     <img src="../../icons/calendário.png" alt="ìcone de casa">
                     <span>Calendário / Lembretes</span>
+                </a>
+            </li>
+
+            <!-- Pesquisa -->
+            <li class="aside-pesquisar">
+                <a href="pesquisar.html">
+                    <img src="../../icons/lupa.png" alt="ìcone de lupa">
+                    <span>Pesquisar</span>
                 </a>
             </li>
         </ul>
@@ -99,63 +113,31 @@
         <!--Card de calendario-->
         <section class="calendario">
             <h3>Calendário</h3>
-
+            
             <hr>
 
             <div class="campo-principal">
                 <div class="bloco-calendario">
-                    
-                    <div class="cabecalho">
-                        <button id="mes-anterior">◀</button>
-                        <b id="mes-ano-atual">Outubro de 2026</b>
-                        <button id="mes-posterior">▶</button>
-                    </div>
-                    
-                    <hr>
-                    
-                    <div class="dias-semanas">
-                        <b class="dias-semana">D</b>
-                        <b class="dias-semana">S</b>
-                        <b class="dias-semana">T</b>
-                        <b class="dias-semana">Q</b>
-                        <b class="dias-semana">Q</b>
-                        <b class="dias-semana">S</b>
-                        <b class="dias-semana">S</b>
+                    <div class="navegacao">
+                        <button id="mesAnterior" aria-label="Mês anterior">&#9664;</button>
+                        <h3 id="mesAno"></h3>
+                        <button id="proximoMes" aria-label="Próximo mês">&#9654;</button>
                     </div>
 
-                    <div class="dias-mes">
-                        <button class="">1</button>
-                        <button class="">2</button>
-                        <button class="">3</button>
-                        <button class="">4</button>
-                        <button class="">5</button>
-                        <button class="">6</button>
-                        <button class="">7</button>
-                        <button class="">8</button>
-                        <button class="">9</button>
-                        <button class="">10</button>
-                        <button class="">11</button>
-                        <button class="">12</button>
-                        <button class="">13</button>
-                        <button class="">14</button>
-                        <button class="hoje">15</button>
-                        <button class="evento">16</button>
-                        <button class="">17</button>
-                        <button class="">18</button>
-                        <button class="">19</button>
-                        <button class="">20</button>
-                        <button class="">21</button>
-                        <button class="">22</button>
-                        <button class="">23</button>
-                        <button class="">24</button>
-                        <button class="">25</button>
-                        <button class="">26</button>
-                        <button class="">27</button>
-                        <button class="">28</button>
-                        <button class="">29</button>
-                        <button class="">30</button>
-                        <button class="">31</button>
+                    <hr>
+
+                    <div class="dias-semana">
+                        <span>D</span>
+                        <span>S</span>
+                        <span>T</span>
+                        <span>Q</span>
+                        <span>Q</span>
+                        <span>S</span>
+                        <span>S</span>
                     </div>
+
+                    <div id="diasCalendario" class="dias-calendario"></div>
+
                 </div>
             </div>
         </section>
@@ -164,25 +146,20 @@
         <section class="eventos-proximos">
             <h3>Eventos próximos</h3>
 
-            <div class="config-superior">
-                <button type="button" id="adicionar">+ Adicionar lembrete</button>
-                <button type="button" id="selecionar">Selecionar tudo</button>
-                <button type="button" id="excluir">Excluir</button>
-            </div>
-
             <hr>
-
-            <div class="campo-principal">
-                <div class="lembrete">
-                    <b>Sexta-feira, 23 out. 2026</b>
-                    <p>Aula de matemática</p>
-                </div>
+            
+            <div class="campo-principal">                
+                <ul id="listaLembretes"></ul>
             </div>
         </section>
-
+        
         <!-- Card de criação de eventos -->
         <section class="criar-evento">
             <h3>Criar evento</h3>
+            <hr>
+            <input type="date" id="dataSelecionada">
+            <input type="text" id="textoLembrete" placeholder="Digite seu lembrete...">
+            <button id="adicionarLembrete">Adicionar</button>
         </section>
 
     </div>
@@ -195,37 +172,31 @@
         <div id="container-notificacoes">
             <h2>Notificações</h2>
             <button class="botao-fechar">x</button>
-
+            
             <div class="notificacoes-config-superior">
-                <button id="selecionar-tudo">Selecionar tudo</button>
-                <button id="marcar-como-lida">Marcar como lida</button>
-                <button id="excluir-notificacoes">Excluir</button>
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="marcar-lida">Marcar como lida</button>
+                <button type="button" id="excluir-notificacoes">Excluir</button>
             </div>
 
             <hr>
 
             <section class="campo-notificacoes">
-                <label class="notificacao-nao-lida">
-                    <input type="checkbox" name="" id="">
-                    Alerta: Novo dispositivo conectado!
-                </label>
-                <label class="notificacao-lida">
-                    <input type="checkbox" name="" id="">
-                    Bem vindo(a) ao FSAberCampo!
-                </label>
+
+                <div class="vazio">
+                    Você não possui notificações!
+                </div>
+
+                <div class="container-notificacoes">
+                </div>
             </section>
 
             <hr>
 
             <div class="notificacoes-config-inferior">
                 <button id="configuracoes-notificacoes-atalho">
-                    <img src="../../icons/configurações.png" alt="">
+                    <img src="../../icons/configurações.png" alt="Ícone de engrenagem (configurações)">
                     Configurações
-                </button>
-
-                <button id="lixeira-notificacoes">
-                    <img src="../../icons/lixeira.png" alt="Ícone de uma lixeira">
-                    Lixeira
                 </button>
             </div>
         </div>
@@ -253,7 +224,6 @@
                         <input type="checkbox">
                         Notificações por E-mail
                     </label>
-
                 </div>
 
                 <hr>
@@ -264,31 +234,22 @@
                     <!-- Seletor de tema claro/escuro -->
                     <label for="seletor-tema">Tema</label>
                     <select class="seletor-tema" id="seletor-tema">
-                        <option value="sistema" selected>Padrão do sistema</option>
+                        <option value="sistema" selected>Padrão do Sistema</option>
                         <option value="claro">Claro</option>
                         <option value="escuro">Escuro</option>
                     </select>
-
-                    <label for="tamanho-fonte">Tamanho da fonte</label>
-                    <span>
-                        <button type="button" aria-label="diminuir-fonte" id="diminuir-fonte">-</button>
-                        <input type="number" name="" id="tamanho-fonte" value="16">
-                        <button type="button" aria-label="aumentar-fonte" id="aumentar-fonte">+</button>
-                    </span>
                 </div>
-                
+
                 <hr>
-                
+
                 <div class="ajuda">
                     <h3>Ajuda e feedback</h3>
                     <ul>
-                        <li><a href="">Termos de Uso</a></li>
-                        <li><a href="">Política de Privacidade</a></li>
-                        <li><a href="">Sugerir melhoria</a></li>
+                        <li><a href="../termos-politica.html" target="_blank">Termos de Uso e Ploítica de
+                                Privacidade</a></li>
+                        <li><a href="../mensagens.html" target="_blank">Sugerir melhoria</a></li>
                     </ul>
                 </div>
-
-                <button>Salvar</button>
             </form>
         </div>
 
@@ -298,38 +259,60 @@
             <button class="botao-fechar">x</button>
 
             <section class="perfil">
-                <a>Nome</a>
-                <a>Foto de perfil</a>
-                <a>Bio</a>
+
+                <div class="campo-perfil">
+                    <label for="nome-perfil">Nome</label>
+                    <input type="text" id="nome-perfil" placeholder="Nome do usuário">
+                </div>
+
+                <div class="campo-perfil">
+                    <label>Foto de perfil</label>
+
+                    <div class="foto-perfil">
+                        <label for="foto-perfil-input" class="foto-perfil-upload" title="Alterar foto de perfil">
+                            <img id="foto-perfil-preview" src="../../icons/user.png" alt="Foto de perfil">
+                            <span class="icone-editar-foto">✎</span>
+                        </label>
+
+                        <input type="file" id="foto-perfil-input" accept="image/png, image/jpeg, image/webp">
+                    </div>
+                </div>
+
+                <div class="campo-perfil">
+                    <label for="bio-perfil">Bio</label>
+                    <textarea id="bio-perfil" placeholder="Adicionar uma biografia"></textarea>
+                </div>
+
+                <button id="botao-salvar-perfil" type="button">
+                    Salvar alterações
+                </button>
             </section>
 
             <hr>
 
             <section class="privacidade">
                 <h3>Privacidade</h3>
-                <label>Confirmar E-mail</label>
-                <label>Alterar E-mail</label>
-                <label>Alterar senha</label>
-            </section>
+                <label for="email-atual">E-mail</label>
+                <input type="email" id="email-atual" placeholder="E-mail atual" autocomplete="email" required>
+                <button type="button" id="botao-alterar-email">Alterar e-mail</button>
 
-            <hr>
+                <label for="nova-senha">Nova senha</label>
+                <input type="password" id="nova-senha" placeholder="Digite a nova senha" autocomplete="new-password">
 
-            <section class="seguranca">
-                <h3>Segurança</h3>
-                <a>Autenticação em dois fatores</a>
-                <a>Dispositivos conectados</a>
+                <label for="confirmar-nova-senha">Confirmar nova senha</label>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirme a nova senha"
+                    autocomplete="new-password">
+                <button type="button" id="botao-alterar-senha">Alterar senha</button>
             </section>
 
             <hr>
 
             <section class="sessao">
                 <h3>Sessão</h3>
-                <button id="botao-desconectar-conta">Desconectar</button>
-                <button id="botao-desativar-conta">Desativar conta</button>
+                <a href="../login.html" id="botao-desconectar-conta">Desconectar</a>
                 <button id="botao-excluir-conta">Excluir conta</button>
             </section>
         </div>
     </div>
-
 </body>
 </html>

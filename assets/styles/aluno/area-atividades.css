@@ -44,7 +44,7 @@
     min-width: 0;
     min-height: 0;
 
-    padding: 2rem;
+    padding: 1rem;
     gap: 1rem;
 
     overflow-y: auto;
@@ -185,9 +185,7 @@
     gap: 0.3rem;
 }
 
-
 /* Nome */
-
 .arquivo-nome {
     margin: 0;
 
@@ -199,9 +197,7 @@
     font-weight: bold;
 }
 
-
 /* Formato */
-
 .arquivo-formato {
     color: #168f86;
 
@@ -209,7 +205,6 @@
     font-weight: bold;
     letter-spacing: 0.05rem;
 }
-
 
 /* ==========================================
    BOTÃO DE EXCLUSÃO
@@ -247,7 +242,6 @@
         visibility 0.2s;
 }
 
-
 /* Mostra o X ao passar o mouse */
 
 .arquivo-container:hover .arquivo-excluir {
@@ -255,14 +249,12 @@
     visibility: visible;
 }
 
-
 /* Também permite visualizar o X ao navegar pelo teclado */
 
 .arquivo-container:focus-within .arquivo-excluir {
     opacity: 1;
     visibility: visible;
 }
-
 
 /* Efeito do botão */
 
@@ -277,7 +269,7 @@
     display: none;
     justify-content: center;
     align-items: center;
-    border: 1px solid grey;
+    border: 1px solid #414649;
     border-radius: 5px;
 }
 

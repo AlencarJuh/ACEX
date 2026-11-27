@@ -1,154 +1,409 @@
+
 /* Destaque da guia atual no menu lateral */
-.aside-inicio a{
+.aside-inicio a {
     background-color: #65fff2;
     color: #000000;
 
-    img{
+    img {
         filter: invert();
     }
 }
 
-/*Container com os cards*/
+/* Layout principal */
 .tela-inicial {
-    /*Grid dos cards*/
     display: grid;
     grid-template-columns: 1fr 1fr 0.75fr;
     grid-template-rows: 0.5fr repeat(3, 1fr);
     grid-template-areas:
-        "saudacao               saudacao            calendario"
-        "total-alunos           area-atividades     calendario"
-        "biblioteca-conteudos   area-atividades     eventos-proximos"
-        "biblioteca-atividades  area-atividades     eventos-proximos"
-        ;
+        "saudacao               saudacao                calendario"
+        "total-alunos           biblioteca-atividades   calendario"
+        "biblioteca-conteudos   biblioteca-atividades   eventos-proximos"
+        "biblioteca-conteudos   biblioteca-atividades   eventos-proximos";
 }
 
+/* Saudação */
 .saudacao {
     grid-area: saudacao;
     display: flex;
     justify-content: start;
     gap: 1rem;
 
-    img{
-        border-radius: 50%;
+    img {
         width: 5rem;
         height: 5rem;
+        border-radius: 50%;
+    }
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    p {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    #user-bio {
+        font-size: 1rem;
+        font-weight: 300;
     }
 }
 
+#profile-pic {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Total de alunos */
 .total-alunos {
     grid-area: total-alunos;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.5rem;
+
+    .campo-principal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        gap: 0.25rem;
+
+        b {
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+    }
+    
+    .campo-principal:has(#num-alunos:empty) .vazio {
+        display: flex;
+    }
+
+    .vazio{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 4rem;
+        grid-column: span 2;
+        border: 1px solid #414649;
+        border-radius: 5px;
+    }
 }
 
-.area-atividades {
-    grid-area: area-atividades;
-}
-
+/* Alunos e chat */
 .alunos-e-chat {
     grid-area: alunos-chat;
 }
 
-.biblioteca-conteudos {
+.biblioteca-conteudos{
     grid-area: biblioteca-conteudos;
 }
 
-.biblioteca-atividades {
+.biblioteca-atividades{
     grid-area: biblioteca-atividades;
 }
 
-.calendario {
-    grid-area: calendario;
-}
-
-.eventos-proximos {
-    grid-area: eventos-proximos;
-}
-
-
-/* PROVISORIO!!!!!!!!!!!!!! */
-/* calendario */
-hr{
-    width: 100%;
-    border-color: rgba(0, 0, 0, 0.2);
-}
-
-.calendario{
+/* Bibliotecas */
+.biblioteca-conteudos,
+.biblioteca-atividades {
     display: flex;
     flex-direction: column;
-    justify-content: start;
     align-items: start;
-    gap: 0.5rem;
+    justify-content: start;
+    padding: 1rem;
+    gap: 1rem;
 
-    .campo-principal{
+    .campo-principal {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        place-items: center;
+    }
+
+    .campo-principal .vazio {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 4rem;
+        grid-column: span 2;
+        border: 1px solid #414649;
+        border-radius: 5px;
+    }
+
+    .campo-principal:has(#lista-atividades:empty) .vazio,
+    .campo-principal:has(#lista-conteudos:empty) .vazio {
+        display: flex;
+    }
+
+    .arquivo-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 5rem;
+        padding: 0.7rem 2.5rem 0.7rem 0.7rem;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        border-radius: 8px;
+        background: var(--branco-preto, #ffffff);
+        color: var(--preto-branco, #000000);
+        transition: border-color 0.2s, background 0.2s, transform 0.2s;
+
+        &:hover {
+            border-color: #65fff2;
+            transform: translateY(-0.1rem);
+        }
+    }
+
+    .arquivo-abrir {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        gap: 0.8rem;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .arquivo-icone {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 2rem;
+    }
+
+    .arquivo-informacoes {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 0.3rem;
+    }
+
+    .arquivo-nome {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .arquivo-formato {
+        color: #168f86;
+        font-size: 0.7rem;
+        font-weight: bold;
+        letter-spacing: 0.05rem;
+    }
+
+    .conteudo,
+    .atividade {
+        width: 100%;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+        padding: 1rem;
+    }
+
+    .atividade {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    a {
+        color: var(--cor-destaque1);
+    }
+}
+
+/* Calendário */
+.calendario {
+    grid-area: calendario;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.5rem;
+    overflow-y: auto;
+
+    .campo-principal {
         display: flex;
         justify-content: center;
         align-items: center;
         width: 100%;
         height: 100%;
-
     }
 }
 
+hr {
+    width: 100%;
+    border-color: rgba(0, 0, 0, 0.2);
+}
 
-.tentativa-calendario{
-    /* width: 75%;
-    height: 75%; */
-
+.tentativa-calendario {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     place-items: center;
-    /* gap: 1rem; */
-
     font-size: 0.7rem;
 
-    .cabecalho{
-        grid-column: span 7;
-        width: 100%;
+    .cabecalho {
         display: flex;
+        grid-column: span 7;
         justify-content: space-around;
         align-items: center;
+        width: 100%;
         color: var(--cor-destaque2);
     }
 
-    .mes-anterior{
+    .mes-anterior {
         opacity: 40%;
     }
 
-    .hoje{
+    .hoje {
         background-color: #65fff2;
         border-radius: 50%;
         color: #000000;
     }
 
-    b, span{
+    b,
+    span {
         padding: 0.5rem;
-
     }
 
-    .evento{
+    .evento {
         border: 2px solid #65fff2;
         border-radius: 5px;
     }
 }
 
-/* eventos prox. */
-.eventos-proximos{
+/* Mini calendário */
+.mini-calendario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 22rem;
+    gap: 1rem;
+    margin: auto;
+}
+
+.mini-navegacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+    h4 {
+        color: var(--cor-destaque2);
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-align: center;
+    }
+}
+
+.mini-dias-semana,
+.mini-dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.4rem;
+}
+
+.mini-dias-semana {
+    text-align: center;
+    font-weight: bold;
+}
+
+.mini-dias-calendario {
+    width: 100%;
+}
+
+.mini-dia,
+.mini-dia-vazio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    border-radius: 6px;
+}
+
+.mini-dia {
+    position: relative;
+    color: var(--preto-branco);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+}
+
+.mini-dia.mini-hoje {
+    background-color: #65fff2;
+    color: #000000;
+    font-weight: bold;
+    border-color: #65fff2;
+}
+
+.mini-dia.mini-tem-evento {
+    border: 1px solid #42d3c7;
+}
+
+.mini-dia.mini-tem-evento::after {
+    content: "";
+    position: absolute;
+    bottom: 0.2rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background-color: #42d3c7;
+}
+
+.mini-dia.mini-hoje.mini-tem-evento::after {
+    background-color: #000000;
+}
+
+.link-calendario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+/* Eventos próximos */
+.eventos-proximos {
+    grid-area: eventos-proximos;
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: start;
     gap: 1rem;
 
-    .campo-principal{
-        width: 100%;
+    .campo-principal {
         display: flex;
         flex-direction: column;
         align-items: start;
         justify-content: start;
+        width: 100%;
         gap: 0.5rem;
         place-items: center;
 
-        .lembrete{
-            width: 100%;
+        .lembrete {
             width: 100%;
             border: 1px solid rgba(0, 0, 0, 0.2);
             border-radius: 10px;
@@ -158,159 +413,133 @@ hr{
     }
 }
 
-/* area de atividades */
-
-.area-atividades{
+#lista-eventos-proximos {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
     width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    align-items: start;
-    justify-content: start;
-}
-.area-atividades .campo-principal{
-    display: flex;
-    /* flex-direction: column; */
-    gap: 1rem;
-    width: 100%;
-    height: 100%;
-    align-items: start;
-    justify-content: start;
-    
-    .sem-atividades{
-        height: 100%;
-        width: 100%;
-        
-        display: none;
-        align-items: center;
-        justify-content: center;
-        
-        color: grey;
-        font-weight: bold;
-    }
-    
-    .atividade{
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+
+    li {
         display: flex;
         flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.75rem;
+        border: 1px solid #414649;
+        border-radius: 6px;
+        color: var(--preto-branco);
+
+        strong {
+            color: var(--cor-destaque2);
+            font-size: 0.9rem;
+        }
+
+        span {
+            font-size: 0.95rem;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+.link-eventos-proximos {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+/* Área de atividades */
+.area-atividades {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    width: 100%;
+    height: 100%;
+    gap: 1rem;
+    overflow-y: auto;
+
+    .campo-principal {
+        display: flex;
         align-items: start;
         justify-content: start;
-        gap: 0.5rem;
-
-        width: 100%;
-
-        border: 1px solid rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-        box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-        padding: 1rem;
-
-        h4{
-            color: var(--cor-destaque2);
-            font-size: 1.2rem;
-        }
-
-        .cabecalho{
-            font-size: 0.9rem;
-        }
-
-        .pazo-atividade{
-            width: auto;
-            display: inline-block;
-        }
-
-        label{
-            background-color: #65fff2;
-            border-radius: 5px;
-            padding: 0.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        label:hover{
-            background-color: grey;
-            color: #ffffff;
-        }
-
-        input[type='file']{
-            display: none;
-        }
-
-        button{
-            display: flex;
-            justify-self: center;
-            align-self: center;
-
-            background-color: transparent;
-            border: none;
-            font-weight: 600;
-        }
-
-        button:hover{
-            color: grey;
-        }
-    }
-}
-
-/* total de alunos */
-.total-alunos{
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    gap: 0.5rem;
-
-    .campo-principal{
         width: 100%;
         height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.25rem;
+        gap: 1rem;
 
-        b{
-            font-size: 2rem;
+        .sem-atividades {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: grey;
+            font-weight: bold;
         }
 
-        p{
-            font-weight: 600;
+        .atividade {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: start;
+            width: 100%;
+            gap: 0.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+
+            h4 {
+                color: var(--cor-destaque2);
+                font-size: 1.2rem;
+            }
+
+            .cabecalho {
+                font-size: 0.9rem;
+            }
+
+            .pazo-atividade {
+                display: inline-block;
+                width: auto;
+            }
+
+            label {
+                background-color: #65fff2;
+                border-radius: 5px;
+                padding: 0.5rem;
+                font-size: 0.9rem;
+                font-weight: 600;
+
+                &:hover {
+                    background-color: grey;
+                    color: #ffffff;
+                }
+            }
+
+            input[type="file"] {
+                display: none;
+            }
+
+            button {
+                display: flex;
+                justify-self: center;
+                align-self: center;
+                background-color: transparent;
+                border: none;
+                font-weight: 600;
+
+                &:hover {
+                    color: grey;
+                }
+            }
         }
-    }
-
-}
-
-/* bibliotecas */
-.biblioteca-conteudos, .biblioteca-atividades{
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: start;
-    padding: 2rem;
-    gap: 1rem;
-    
-    .campo-principal{
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        place-items: center;
-    }
-
-    .conteudo, .atividade{
-        width: 100%;
-        border: 1px solid rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-        box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-        padding: 1rem;
-    }
-
-    .atividade{
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    a{
-        color: var(--cor-destaque1);
     }
 }

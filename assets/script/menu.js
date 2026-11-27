@@ -1,49 +1,117 @@
-// Containers
+
+// ==========================================
+// CONTAINERS
+// ==========================================
+
 const container_menus = document.getElementById("container-menus");
 const container_notificacoes = document.getElementById("container-notificacoes");
 const container_configuracoes = document.getElementById("container-configuracoes");
 const container_perfil = document.getElementById("container-perfil");
 
-// Botões
+// ==========================================
+// BOTÕES
+// ==========================================
+
 const botoes_fechar = document.querySelectorAll(".botao-fechar");
+
 const botao_notificacoes = document.getElementById("botao-notificacoes");
 const botao_configuracoes = document.getElementById("botao-configuracoes");
 const botao_perfil = document.getElementById("botao-perfil");
 
-// Função para fechar os popups
+const botaoAtalhoConfiguracoes = document.getElementById(
+    "configuracoes-notificacoes-atalho"
+);
+
+// ==========================================
+// FECHAR MENUS
+// ==========================================
+
 function fecharMenus() {
+    if (!container_menus) return;
+
     container_menus.style.display = "none";
-    container_notificacoes.style.display = "none";
-    container_configuracoes.style.display = "none";
-    container_perfil.style.display = "none";
+
+    if (container_notificacoes) {
+        container_notificacoes.style.display = "none";
+    }
+
+    if (container_configuracoes) {
+        container_configuracoes.style.display = "none";
+    }
+
+    if (container_perfil) {
+        container_perfil.style.display = "none";
+    }
 }
 
-// Notificações
-botao_notificacoes.addEventListener("click", () => {
+// ==========================================
+// ABRIR NOTIFICAÇÕES
+// ==========================================
+
+function abrirNotificacoes() {
+    if (!container_menus || !container_notificacoes) return;
+
+    fecharMenus();
+
     container_menus.style.display = "flex";
     container_notificacoes.style.display = "flex";
-});
+}
 
-// Configurações
-botao_configuracoes.addEventListener("click", () => {
+botao_notificacoes?.addEventListener("click", abrirNotificacoes);
+
+// ==========================================
+// ABRIR CONFIGURAÇÕES
+// ==========================================
+
+function abrirConfiguracoes() {
+    if (!container_menus || !container_configuracoes) return;
+
+    fecharMenus();
+
     container_menus.style.display = "flex";
     container_configuracoes.style.display = "flex";
-});
+}
 
-// Perfil
-botao_perfil.addEventListener("click", () => {
+botao_configuracoes?.addEventListener(
+    "click",
+    abrirConfiguracoes
+);
+
+// Atalho dentro das notificações
+botaoAtalhoConfiguracoes?.addEventListener(
+    "click",
+    abrirConfiguracoes
+);
+
+// ==========================================
+// ABRIR PERFIL
+// ==========================================
+
+function abrirPerfil() {
+    if (!container_menus || !container_perfil) return;
+
+    fecharMenus();
+
     container_menus.style.display = "flex";
     container_perfil.style.display = "flex";
-});
+}
 
-// Fecha somente se clicar no fundo, fora dos popups
-container_menus.addEventListener("click", (event) => {
+botao_perfil?.addEventListener("click", abrirPerfil);
+
+// ==========================================
+// FECHAR AO CLICAR NO FUNDO
+// ==========================================
+
+container_menus?.addEventListener("click", (event) => {
     if (event.target === container_menus) {
         fecharMenus();
     }
 });
 
-// Botão de Fechar
-botoes_fechar.forEach((botao) =>{
-    botao.addEventListener("click", fecharMenus)
+// ==========================================
+// BOTÕES DE FECHAR
+// ==========================================
+
+botoes_fechar.forEach((botao) => {
+    botao.addEventListener("click", fecharMenus);
 });

@@ -13,7 +13,7 @@
     /*Grid dos cards*/
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-template-rows: 50% 50%;
+    grid-template-rows: 2fr 1fr;
 
     hr{
         width: 100%;
@@ -29,7 +29,7 @@
     flex-direction: column;
     justify-content: start;
     align-items: start;
-    padding: 2rem;
+    padding: 1rem;
     gap: 1rem;
 
     overflow-y: auto;
@@ -37,19 +37,7 @@
     .campo-principal{
         width: 100%;
         display: grid;
-        grid-template-columns: 0.2fr 0.5fr repeat(2, 1fr);
         row-gap: 1rem;
-
-        .aluno{
-            grid-column: span 4;
-
-            display: grid;
-            grid-template-columns: 0.2fr 0.5fr repeat(2, 1fr);
-            border: 1px solid rgba(0, 0, 0, 0.2);
-            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-            padding: 1rem;
-            border-radius: 10px;
-        }
     }
 }
 
@@ -58,7 +46,7 @@
     flex-direction: column;
     justify-content: start;
     align-items: start;
-    padding: 2rem;
+    padding: 1rem;
     gap: 1rem;
     
     .campo-principal{
@@ -66,13 +54,6 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-
-        .grupo{
-            border: 1px solid rgba(0, 0, 0, 0.2);
-            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
-            padding: 1rem;
-            border-radius: 10px;
-        }
     }
 }
 
@@ -81,7 +62,7 @@
     flex-direction: column;
     justify-content: start;
     align-items: start;
-    padding: 2rem;
+    padding: 1rem;
     gap: 1rem;
     overflow-y: auto;
     
@@ -122,3 +103,191 @@
 #adicionar:hover, #selecionar:hover, #excluir:hover{
     color: grey;
 }
+
+
+.criar-obs{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    padding: 1rem;
+    gap: 1rem;
+
+    #nome-usuario {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background-color: transparent;
+        border: 1px solid #414649;
+        border-radius: 6px;
+        color: white;
+        outline: none;
+        cursor: pointer;
+    }
+
+    #nome-usuario:focus{
+        border-color: #42d3c7;
+    }
+
+    /* Campo de texto */
+    #texto-observacao {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--branco-preto);
+        border: 1px solid #414649;
+        border-radius: 6px;
+        color: white;
+        outline: none;
+    }
+
+    #texto-observacao:focus {
+        border-color: #42d3c7;
+    }
+
+    #texto-observacao::placeholder, #nome-usuario::placeholder {
+        color: #92999c;
+    }
+
+    /* Botão adicionar */
+
+    #adicionar-observacao {
+        padding: 11px 20px;
+        background-color: #65fff2;
+        color: #101719;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #adicionar-observacao:hover {
+        background-color: #42d3c7;
+    }
+}
+
+
+/* IA */
+
+/* Lista de observações */
+#lista-observacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada observação */
+#lista-observacoes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px;
+
+    border: 1px solid #414649;
+    border-radius: 8px;
+}
+
+/* Conteúdo da observação */
+.observacao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Nome do usuário */
+.observacao-info strong {
+    font-weight: bold;
+    color: #42d3c7;
+}
+
+/* Texto da observação */
+.observacao-info span {
+    font-size: 0.95rem;
+}
+
+/* Botão de exclusão */
+#lista-observacoes li button {
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+    background-color: red;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+/* ==========================================
+   LISTA DE RELACIONAMENTOS
+========================================== */
+
+.lista-vazia {
+    width: 100%;
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid #414649;
+    border-radius: 10px;
+}
+
+.card-relacionamento {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+    border: 1px solid #414649;
+    border-radius: 10px;
+
+}
+
+.selecao-relacionamento {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.foto-relacionamento {
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.informacoes-relacionamento {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.informacoes-relacionamento h4 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.informacoes-relacionamento span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.informacoes-relacionamento p {
+    margin: 0;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+

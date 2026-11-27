@@ -212,7 +212,7 @@ function mostrarLembretes() {
 
         const item = document.createElement("li");
 
-        item.textContent = "Nenhum evento cadastrado.";
+        item.textContent = "Nenhum evento criado";
 
         listaLembretes.appendChild(item);
 

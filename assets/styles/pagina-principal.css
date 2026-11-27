@@ -15,6 +15,7 @@
     --cinza-grafite: #24282c;
     --cor-destaque1: #07448a;
     --cor-destaque2: #07448a;
+    --inverter-cores: none;
 }
 
 /* Tema escuro */
@@ -27,6 +28,7 @@
     --cinza-grafite: #161a1f;
     --cor-destaque1: #36a4e0;
     --cor-destaque2: #42d3c7;
+    --inverter-cores: invert();
 }
 
 /* Tema definido pelo sistema operacional */
@@ -230,10 +232,6 @@ section {
         color: grey;
     }
 
-    button:hover, button:active{
-        color: grey;
-    }
-
     img{
         height: 1rem;
         width: auto;
@@ -247,6 +245,7 @@ section {
     padding: 2rem;
     width: 30rem;
     height: 40rem;
+    overflow-y: auto;
 
     /* Formatação das sessões dentro dos menus */
     section{
@@ -313,25 +312,51 @@ section {
         justify-content: space-evenly;
         
         #configuracoes-notificacoes-atalho img{
-            filter: invert();
+            filter: var(--inverter-cores);
         }
     }
 
     /* Campo onde ficam as notificações */
-    .campo-notificacoes{
+    .campo-notificacoes, .container-notificacoes{
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
         height: 100%;
         width: 100%;
         justify-content: start;
-        
-        /* Elemento: mensagens de notificações */
-        label{
+
+    }
+
+    .campo-notificacoes .vazio{
+        display: none;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .campo-notificacoes:has(.container-notificacoes:empty){
+        .vazio{
             display: flex;
-            align-items: center;
-            gap: 0.2rem;
-            width: 100%;
-            padding: 0.5rem;
-            border-radius: 5px;
         }
+
+        .container-notificacoes{
+            display: none;
+        }
+    }
+
+    .container-notificacoes{
+        overflow-y: auto;
+    }
+
+    /* Elemento: mensagens de notificações */
+    .container-notificacoes label{
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 5px;
     }
     
     /* Formatação para notificações não lidas */
@@ -339,6 +364,26 @@ section {
         background-color: var(--cor-destaque2);
         color: var(--branco-preto);
         font-weight: 600;
+
+        input[type="checkbox"]{
+            appearance: unset;
+            border: 2px solid #ffffff;
+            border-radius: 3px;
+            background-color: transparent;
+            
+            height: 1rem;
+            aspect-ratio: 1 / 1;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        input[type="checkbox"]:checked{
+            content: "x";
+            color: #24282c;
+            background-color: #ffffff;
+        }
     }
     
     /* Formatação para notificações lidas */
@@ -390,6 +435,10 @@ section {
         
         a{
             color: var(--preto-branco);
+        }
+
+        a:hover{
+            text-decoration: underline;
         }
     }
 
@@ -459,11 +508,126 @@ section {
 }
 
 /* Container do menu lateral de perfil */
-#container-perfil{
+#container-perfil {
     display: none;
     flex-direction: column;
     align-items: start;
     position: relative;
+
+    /* Sessão de informações do perfil */
+    .perfil {
+        width: 100%;
+        gap: 1rem;
+
+        .campo-perfil {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            width: 100%;
+            gap: 0.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid grey;
+            border-radius: 5px;
+            background-color: var(--branco-preto);
+            color: var(--preto-branco);
+            font-size: 0.8rem;
+        }
+        
+        textarea {
+            resize: none;
+            height: 6rem;
+        }
+        
+        input:focus, textarea:focus {
+            border: 1px solid #65fff2;
+            outline: none;
+        }
+
+        .foto-perfil {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            .foto-perfil-upload {
+                position: relative;
+                display: block;
+                width: 5rem;
+                height: 5rem;
+                border-radius: 50%;
+                overflow: hidden;
+                cursor: pointer;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    transition: filter 0.2s ease;
+                }
+
+                .icone-editar-foto {
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    background-color: rgba(0, 0, 0, 0.45);
+                    color: #ffffff;
+                    font-size: 1.8rem;
+                    opacity: 0;
+                    transition: opacity 0.2s ease;
+                }
+
+                &:hover img {
+                    filter: brightness(0.6);
+                }
+
+                &:hover .icone-editar-foto {
+                    opacity: 1;
+                }
+            }
+
+            #foto-perfil-input {
+                display: none;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: 50%;
+                background-color: var(--cor-destaque1);
+                cursor: pointer;
+
+                img {
+                    width: 1.2rem;
+                    height: 1.2rem;
+                }
+            }
+
+            input {
+                display: none;
+            }
+        }
+
+        #botao-salvar-perfil {
+            width: 100%;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 5px;
+            background-color: #65fff2;
+            color: #000000;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    }
 
     /* Sessão atual do perfil */
     .sessao{
@@ -473,7 +637,10 @@ section {
             background-color: transparent;
             border-radius: 5px;
             border: 1px solid var(--preto-branco);
+            
+            font-size: 0.8rem;
             font-weight: 600;
+            color: var(--preto-branco);
             padding: 0.5rem;
         }
 
@@ -488,6 +655,7 @@ section {
             border-radius: 5px;
             border: 2px solid red;
             padding: 0.5rem;
+            font-size: 0.8rem;
         }
         
         #botao-desativar-conta{
@@ -514,4 +682,61 @@ section {
             font-weight: 600;
         }
     }
+}
+
+input[type="checkbox"]{
+    appearance: unset;
+    border: 2px solid #65fff2;
+    border-radius: 3px;
+    background-color: transparent;
+    
+    height: 1rem;
+    aspect-ratio: 1 / 1;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+input[type="checkbox"]:checked{
+    content: "x";
+    color: #24282c;
+    background-color: #65fff2;
+}
+
+/* ==========================================
+   PRIVACIDADE
+========================================== */
+
+.privacidade {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    input {
+        width: 100%;
+        padding: 0.6rem;
+        border: 1px solid grey;
+        border-radius: 5px;
+        background-color: var(--branco-preto);
+        color: var(--preto-branco);
+        font-size: 0.8rem;
+    }
+
+    input:focus{
+        border: 1px solid #65fff2;
+        outline: none;
+    }
+    
+    button {
+        padding: 0.7rem;
+        border: none;
+        border-radius: 5px;
+        background-color: #65fff2;
+        color: #000000;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    
 }
