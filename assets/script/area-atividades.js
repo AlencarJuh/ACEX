@@ -6,7 +6,7 @@ import { supabaseClient } from './supabase.js';
 // ==========================================
 
 const NOME_BANCO = "FSABerCampoArquivos";
-const VERSAO_BANCO = 1;
+const VERSAO_BANCO = 2;
 const NOME_ARMAZENAMENTO = "documentos";
 
 const NOME_BUCKET = "biblioteca-professores";
@@ -26,11 +26,15 @@ const urlsArquivos = new Map();
 
 function abrirBanco() {
     return new Promise((resolve, reject) => {
-        const requisicao = indexedDB.open(NOME_BANCO, VERSAO_BANCO);
+        const requisicao = indexedDB.open(
+            NOME_BANCO,
+            VERSAO_BANCO
+        );
 
         requisicao.onupgradeneeded = (evento) => {
             const banco = evento.target.result;
 
+            // Criar armazenamento caso ainda não exista
             if (!banco.objectStoreNames.contains(NOME_ARMAZENAMENTO)) {
                 banco.createObjectStore(NOME_ARMAZENAMENTO, {
                     keyPath: "id"
@@ -40,11 +44,23 @@ function abrirBanco() {
 
         requisicao.onsuccess = (evento) => {
             bancoDados = evento.target.result;
+
+            // Fechar conexão caso outra aba solicite atualização
+            bancoDados.onversionchange = () => {
+                bancoDados.close();
+            };
+
             resolve(bancoDados);
         };
 
         requisicao.onerror = () => {
             reject(requisicao.error);
+        };
+
+        requisicao.onblocked = () => {
+            console.error(
+                "A atualização do banco foi bloqueada por outra conexão aberta."
+            );
         };
     });
 }
@@ -195,6 +211,7 @@ async function obterArquivosLocais() {
         };
 
         requisicao.onerror = () => reject(requisicao.error);
+        transacao.onabort = () => reject(transacao.error);
     });
 }
 
@@ -376,6 +393,7 @@ async function criarContainerArquivo(documento) {
         botaoExcluir.classList.add("arquivo-excluir");
         botaoExcluir.textContent = "×";
         botaoExcluir.title = "Excluir arquivo";
+
         botaoExcluir.setAttribute(
             "aria-label",
             `Excluir ${documento.nome}`
@@ -524,6 +542,10 @@ function configurarBotaoAdicionar(idBotao, categoria) {
 
 async function inicializarBiblioteca() {
     try {
+        if (!listaAtividades || !listaConteudos) {
+            throw new Error("Os containers da biblioteca não foram encontrados.");
+        }
+
         await abrirBanco();
         await identificarUsuario();
 
