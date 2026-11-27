@@ -44,11 +44,13 @@ async function obterUsuario() {
 // CRIAR NOTIFICAÇÃO
 // ==========================================
 
-export async function criarNotificacao(
-    titulo,
-    mensagem,
-    tipoEvento
-) {
+export async function criarNotificacao(titulo, mensagem, tipoEvento) {
+
+    // Verifica se as notificações do aplicativo estão ativadas
+    if (localStorage.getItem("notificacoesAplicativo") === "false") {
+        return;
+    }
+
     const user = usuarioAtual || await obterUsuario();
 
     const { error } = await supabaseClient
@@ -60,11 +62,8 @@ export async function criarNotificacao(
             tipo_evento: tipoEvento
         });
 
-    if (error) {
-        throw error;
-    }
+    if (error) throw error;
 
-    // Atualiza a lista caso o painel exista na página atual.
     if (listaNotificacoes && mensagemVazia) {
         await carregarNotificacoes();
     }
