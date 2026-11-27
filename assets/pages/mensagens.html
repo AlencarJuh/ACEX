@@ -39,30 +39,42 @@
         <p>Sugira melhorias, nos conte sua experiência em nosso site ou nos dê ideias de funcionalidades futuras!</p>
         <div class="contato-container">
             <h3>Entre em contato conosco!</h3>
-            <form class="email">
-                <label for="">
-                    Destinatário
-                    <input type="text" value="fsabercampo.contato@gmail.com" readonly disabled>
-                </label>
+            
+                <form class="email"
+                    action="https://formsubmit.co/fsabercampo.contato@gmail.com"
+                    method="POST">
 
-                <label for="">
-                    Nome
-                    <input type="text">
-                </label>
+                    <!-- Configurações do envio -->
+                    <input type="hidden" name="_subject" value="Nova mensagem - FSAberCampo">
+                    <input type="hidden" name="_template" value="table">
 
-                <label for="">
-                    Assunto
-                    <input type="text">
-                </label>
+                    <!-- Campo anti-spam -->
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-                <label for="">
-                    Mensagem
-                    <textarea name="" id=""></textarea>
-                </label>
+                    <label>
+                        Destinatário
+                        <input type="text" value="fsabercampo.contato@gmail.com" readonly disabled>
+                    </label>
 
-                <button type="submit">Enviar mensagem</button>
-                
-            </form>
+                    <label>
+                        Nome
+                        <input type="text" name="nome" placeholder="Digite seu nome" required>
+                    </label>
+
+                    <label>
+                        Assunto
+                        <input type="text" name="assunto" placeholder="Digite o assunto" required>
+                    </label>
+
+                    <label>
+                        Mensagem
+                        <textarea name="mensagem" placeholder="Escreva sua mensagem..." required></textarea>
+                    </label>
+
+                    <button type="submit">Enviar mensagem</button>
+
+                </form>
+
         </div>
     </section>
     

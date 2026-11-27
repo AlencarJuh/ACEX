@@ -158,14 +158,12 @@
 
                 <div class="portugues">
                     <h3>Língua Portuguesa</h3>
-                    <p>Conteúdos e atividades para desenvolver a leitura, a escrita e a compreensão da língua
-                        portuguesa.</p>
+                    <p>Conteúdos e atividades para desenvolver a leitura, a escrita e a compreensão da língua portuguesa.</p>
                 </div>
 
                 <div class="matematica">
                     <h3>Matemática</h3>
-                    <p>Conteúdos e atividades para desenvolver o raciocínio lógico e facilitar a compreensão da
-                        matemática.</p>
+                    <p>Conteúdos e atividades para desenvolver o raciocínio lógico e facilitar a compreensão da matemática.</p>
                 </div>
             </div>
         </section>
@@ -177,30 +175,39 @@
             <div class="contato-container">
                 <h3>Entre em contato conosco!</h3>
 
-                <form class="email">
+                <form class="email"
+                    action="https://formsubmit.co/fsabercampo.contato@gmail.com"
+                    method="POST">
 
-                    <label for="">
+                    <!-- Configurações do envio -->
+                    <input type="hidden" name="_subject" value="Nova mensagem - FSAberCampo">
+                    <input type="hidden" name="_template" value="table">
+
+                    <!-- Campo anti-spam -->
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <label>
                         Destinatário
                         <input type="text" value="fsabercampo.contato@gmail.com" readonly disabled>
                     </label>
 
-                    <label for="">
+                    <label>
                         Nome
-                        <input type="text">
+                        <input type="text" name="nome" placeholder="Digite seu nome" required>
                     </label>
 
-                    <label for="">
+                    <label>
                         Assunto
-                        <input type="text">
+                        <input type="text" name="assunto" placeholder="Digite o assunto" required>
                     </label>
 
-                    <label for="">
+                    <label>
                         Mensagem
-                        <textarea name="" id=""></textarea>
+                        <textarea name="mensagem" placeholder="Escreva sua mensagem..." required></textarea>
                     </label>
 
                     <button type="submit">Enviar mensagem</button>
-                    
+
                 </form>
             </div>
         </section>
@@ -228,10 +235,10 @@
         <div class="contatos-footer">
             <h4>Contatos</h4>
             <ul>
-                <li><a href="">YouTube</a></li>
-                <li><a href="">Instagram</a></li>
-                <li><a href="">WhatsApp</a></li>
-                <li><a href="">Email</a></li>
+                <li><a href="https://www.youtube.com" target="_blank">YouTube</a></li>
+                <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+                <li><a href="https://web.whatsapp.com" target="_blank">WhatsApp</a></li>
+                <li><a href="assets/pages/mensagens.html" target="_blank">Email</a></li>
             </ul>
         </div>
 
