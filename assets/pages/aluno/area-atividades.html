@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FSAberCampo | Início</title>
+    <title>FSAberCampo | Área de atividades</title>
     <link rel="stylesheet" href="../../styles/pagina-principal.css">
-    <link rel="stylesheet" href="../../styles/aluno/area-atividades.css">
+    <!-- <link rel="stylesheet" href="../../styles/aluno/area-atividades.css"> -->
+    <link rel="stylesheet" href="../../styles/area-atividades.css">
     <link rel="icon" href="../../images/logo.png" alt="Logotipo da FSAberCampo">
 
     <!-- ===== Scripts ===== -->
@@ -67,7 +68,7 @@
             <li class="aside-calendario">
                 <a href="calendario.html">
                     <img src="../../icons/calendário.png" alt="ìcone de calendário">
-                    <span>Calendário / lembretes</span>
+                    <span>Calendário e lembretes</span>
                 </a>
             </li>
 
@@ -109,27 +110,13 @@
     <!--Página inicial-->
     <div class="tela-inicial">
 
-        <!-- Seção Área de atividades -->
-        <section class="area-atividades">
-            <h3>Área de atividades</h3>
-            <hr>
-
-            <div class="campo-principal">
-                <button type="button" id="adicionar-atividade">
-                    + Adicionar atividade
-                </button>
-
-                <div class="vazio">Não há atividades salvas!</div>
-
-                <div id="lista-atividades" class="lista-arquivos">
-                    <!-- Arquivos adicionados serão exibidos aqui -->
-                </div>
-            </div>
-        </section>
-
         <!-- Seção Biblioteca de conteúdos -->
         <section class="biblioteca-conteudos">
             <h3>Biblioteca de conteúdos</h3>
+            <!-- <div class="config-superior">
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="excluir">Excluir</button>
+            </div> -->
             <hr>
 
             <div class="campo-principal">
@@ -140,6 +127,28 @@
                 <div class="vazio">Não há canteúdos salvos!</div>
 
                 <div id="lista-conteudos" class="lista-arquivos">
+                    <!-- Arquivos adicionados serão exibidos aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Área de atividades -->
+        <section class="area-atividades">
+            <h3>Área de atividades</h3>
+            <!-- <div class="config-superior">
+                <button type="button" id="selecionar">Selecionar tudo</button>
+                <button type="button" id="excluir">Excluir</button>
+            </div> -->
+            <hr>
+
+            <div class="campo-principal">
+                <button type="button" id="adicionar-atividade">
+                    + Adicionar atividade
+                </button>
+
+                <div class="vazio">Não há atividades salvas!</div>
+
+                <div id="lista-atividades" class="lista-arquivos">
                     <!-- Arquivos adicionados serão exibidos aqui -->
                 </div>
             </div>
@@ -193,17 +202,17 @@
                     <h3>Notificações</h3>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" checked>
                         Notificações no aplicativo
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" checked>
                         Notificações de push
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" checked>
                         Notificações por E-mail
                     </label>
                 </div>
